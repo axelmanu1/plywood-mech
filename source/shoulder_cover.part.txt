@@ -1,0 +1,14 @@
+partdown 3
+part "Shoulder cover" {
+  material "PETG"
+  color "#ff7a1a"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param width = 11.5 inch in 8..17 inch "Width"
+  sketch plan on xz { cover = (circle(r: 14 inch) - circle(r: 13.02 inch)) & polygon([[0, 0], [16 inch, 9 inch], [16 inch, 20 inch], [-8.9 inch, 20 inch], [-8.9 inch, 9 inch]]) }
+  cover = extrude(plan, width, both: true)
+  // Slots show the ribs below.
+  sketch slot_plan on xy { slots = slot(from: [-5 inch, -2.9 inch], to: [6 inch, -2.9 inch], width: 1.6 inch) + slot(from: [-5 inch, 2.9 inch], to: [6 inch, 2.9 inch], width: 1.6 inch) }
+  slots = cut(slot_plan)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

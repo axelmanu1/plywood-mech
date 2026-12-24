@@ -1,0 +1,15 @@
+partdown 3
+part "Rounded bar" {
+  material "PETG"
+  color "#ff7a1a"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param length = 26 inch in 8..60 inch "Length"
+  param size = 3.4 inch in 2..6 inch "Thickness"
+  sketch plan on yz { bar = rect(size, size, center: [0, size / 2], corner: size * 0.26) }
+  bar = extrude(plan, length, both: true)
+  // Shallow grooves give it the ribbed look of the bar in the photo.
+  sketch groove_plan on yz { grooves = rect(size * 0.12, size * 0.24, center: [size * 0.18, size]) + rect(size * 0.12, size * 0.24, center: [-size * 0.18, size]) }
+  grooves = cut(groove_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

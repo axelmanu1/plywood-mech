@@ -1,0 +1,18 @@
+partdown 3
+part "Limb guard" {
+  material "PETG"
+  color "#ff7a1a"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param half = 5.9 inch in 4..10 inch "Half width"
+  param front = 6.2 inch in 4..12 inch "Reach in front"
+  param height = 9 inch in 6..20 inch "Height"
+  // It wraps the front of the limb, with two windows onto the white straps.
+  sketch plan on xy { band = stroke([[-half, 1.5 inch], [-half, 2.2 inch - front], [2.2 inch - half, -front], [half - 2.2 inch, -front], [half, 2.2 inch - front], [half, 1.5 inch]], width: 0.8 inch) }
+  band = extrude(plan, height)
+  sketch window_plan on xz { windows = slot(from: [-1.5 inch, 2 inch], to: [-1.5 inch, height - 2 inch], width: 1.6 inch) + slot(from: [1.5 inch, 2 inch], to: [1.5 inch, height - 2 inch], width: 1.6 inch) }
+  windows = cut(window_plan)
+  sketch flank_plan on yz { flank = polygon([[2.4 inch - front, height + 1 inch], [3 inch, height + 1 inch], [3 inch, height * 0.45], [-0.5 inch, height * 0.72]]) + polygon([[2.4 inch - front, -1 inch], [3 inch, -1 inch], [3 inch, height * 0.3], [-0.5 inch, height * 0.12]]) }
+  flanks = cut(flank_plan)
+  frame seat = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+}

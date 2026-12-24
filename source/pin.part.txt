@@ -1,0 +1,18 @@
+partdown 3
+part "Hinge pin" {
+  material "1018 steel"
+  color "#2a2623"
+  made by turn then coat
+  or made by machine
+  param d = 1.1 inch in 0.6..5 inch "Diameter"
+  param length = 3.3 inch in 2..60 inch "Between the caps"
+  param cap = 0.3 inch in 0.2..1.5 inch "Cap thickness"
+  sketch rod_plan on xy(-length / 2) { rod = circle(d: d) }
+  rod = extrude(rod_plan, length)
+  // Hexagonal caps keep the pin from sliding out.
+  sketch cap_plan on xy(length / 2) { cap = ngon(6, across: d * 1.5) }
+  end_cap = extrude(cap_plan, cap)
+  sketch low_plan on xy(-length / 2) { cap = ngon(6, across: d * 1.5) }
+  low_cap = extrude(low_plan, cap, down: true)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

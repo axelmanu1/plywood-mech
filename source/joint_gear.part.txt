@@ -1,0 +1,14 @@
+partdown 3
+part "Joint gear" {
+  material "PETG"
+  color "#ff7a1a"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param d = 9 inch in 4..20 inch "Diameter"
+  param t = 0.75 inch in 0.5..1.5 inch "Thickness"
+  param bore = 2.56 inch in 0.5..5 inch "Bore"
+  // Toothed like the thumb gear in the photo, with lightening holes.
+  sketch plan on xy { wheel = gear(20, module: d / 22) - circle(d: bore) - spin(circle(d: d * 0.13, center: [d * 0.31, 0]), count: 6) }
+  wheel = extrude(plan, t)
+  frame inner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

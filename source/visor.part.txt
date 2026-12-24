@@ -1,0 +1,16 @@
+partdown 3
+part "Visor" {
+  material "PETG"
+  color "#ff7a1a"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param width = 15 inch in 10..16 inch "Width"
+  sketch plan on xy { frame_shape = rect(width, 4 inch, corner: 1.2 inch) }
+  body = extrude(plan, 3.6 inch)
+  soft = fillet(edges(body.top, body.sides), 0.6 inch)
+  // A dark recessed slit reads as the eyes.
+  sketch slit_plan on body.top { slit = rect(width - 3 inch, 1.7 inch, corner: 0.8 inch) }
+  slit = cut(slit_plan, depth: 1 inch)
+  color slit "#1c1a19"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

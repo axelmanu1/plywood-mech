@@ -1,0 +1,27 @@
+partdown 3
+assembly "Leg" {
+  param crouch = 28 deg in 0..60 deg "Knee bend"
+  use thigh = part("thigh.part")
+  use hip_pin = part("pin.part", d: 3 inch, length: 16.8 inch, cap: 0.8 inch)
+  use knee_pin = part("pin.part", d: 3 inch, length: 16.8 inch, cap: 0.8 inch)
+  use hip_gear = part("joint_gear.part", copies: 2, d: 11 inch, t: 0.8 inch, bore: 3.06 inch)
+  use knee_gear = part("joint_gear.part", copies: 2, d: 11 inch, t: 0.8 inch, bore: 3.06 inch)
+  use shin = part("shin.part")
+  use guard = part("guard.part", half: 7.3 inch, front: 7.6 inch, height: 12 inch)
+  use ankle_pin = part("pin.part", d: 3 inch, length: 11.4 inch, cap: 0.7 inch)
+  use foot = part("foot.part")
+  use tread = part("tread.part")
+  use bumper = part("bumper.part")
+  joint hip_pin_fix = fixed(thigh.prox, hip_pin.middle, same_way: true)
+  joint hip_gear_a = fixed(thigh.prox, hip_gear[0].inner, same_way: true, offset_a: place(origin: [0, 0, 7.55 inch], z: [0, 0, 1], x: [1, 0, 0]))
+  joint hip_gear_b = fixed(thigh.prox, hip_gear[1].inner, same_way: true, offset_a: place(origin: [0, 0, -7.55 inch], z: [0, 0, -1], x: [1, 0, 0]))
+  joint knee_pin_fix = fixed(thigh.dist, knee_pin.middle, same_way: true)
+  joint knee_gear_a = fixed(thigh.dist, knee_gear[0].inner, same_way: true, offset_a: place(origin: [0, 0, 7.55 inch], z: [0, 0, 1], x: [1, 0, 0]))
+  joint knee_gear_b = fixed(thigh.dist, knee_gear[1].inner, same_way: true, offset_a: place(origin: [0, 0, -7.55 inch], z: [0, 0, -1], x: [1, 0, 0]))
+  joint knee = revolute(thigh.dist, shin.prox, same_way: true, limit: 0..75 deg, at: crouch)
+  joint guard_fix = fixed(shin.origin, guard.seat, same_way: true, offset_a: place(origin: [0, 0, -8 inch], z: [0, 0, 1], x: [1, 0, 0]))
+  joint ankle_pin_fix = fixed(shin.dist, ankle_pin.middle, same_way: true)
+  joint ankle = revolute(shin.dist, foot.ankle, same_way: true, limit: -30..20 deg, at: -crouch / 2)
+  joint tread_fix = fixed(foot.origin, tread.origin, same_way: true)
+  joint bumper_fix = fixed(foot.origin, bumper.origin, same_way: true)
+}

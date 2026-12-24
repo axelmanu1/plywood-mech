@@ -1,0 +1,36 @@
+partdown 3
+part "Foot" {
+  material "Baltic birch plywood" (density: 680 kg/m3)
+  color "#c9a06c"
+  made by cnc_router then glue then coat
+  or made by laser
+  param t = 1.5 inch in 1..1.5 inch "Layer thickness"
+  // The sole is a stack of layers, each a step smaller.
+  sketch sole_plan on xy(-8 inch) { sole = polygon([[-6.5 inch, -22 inch], [6.5 inch, -22 inch], [9 inch, -16 inch], [8 inch, 9 inch], [5 inch, 14 inch], [-5 inch, 14 inch], [-8 inch, 9 inch], [-9 inch, -16 inch]], corner: 1 inch) }
+  sole = extrude(sole_plan, t)
+  sketch step_plan on xy(t - 8 inch) { step = offset(polygon([[-6.5 inch, -22 inch], [6.5 inch, -22 inch], [9 inch, -16 inch], [8 inch, 9 inch], [5 inch, 14 inch], [-5 inch, 14 inch], [-8 inch, 9 inch], [-9 inch, -16 inch]], corner: 1 inch), -1.6 inch) }
+  step = extrude(step_plan, 1.25 inch)
+  // Two uprights hold the ankle pin.
+  sketch upright_plan on yz(2 inch) { upright = circle(d: 8 inch) + polygon([[-4 inch, 0], [-8 inch, -6 inch], [9 inch, -6 inch], [4 inch, 0]]) }
+  upright = extrude(upright_plan, t)
+  other_upright = mirror(upright, across: yz)
+  // Wedge ribs run out over the toes.
+  sketch rib_plan on yz(5.4 inch) { rib = polygon([[-10 inch, -6 inch], [-10 inch, -1.4 inch], [-12.5 inch, -1.4 inch], [-19 inch, -4 inch], [-19 inch, -6 inch]], corner: 0.3 inch) }
+  rib = extrude(rib_plan, 1.25 inch)
+  other_rib = mirror(rib, across: yz)
+  sketch middle_rib_plan on yz { rib = polygon([[-9 inch, -6 inch], [-9 inch, -1.4 inch], [-12.5 inch, -1.4 inch], [-19.4 inch, -4 inch], [-19.4 inch, -6 inch]], corner: 0.3 inch) }
+  middle_rib = extrude(middle_rib_plan, 1.25 inch, both: true)
+  sketch tie_plan on yz { tie = rect(1.25 inch, 2.6 inch, center: [-11.6 inch, -3.4 inch]) }
+  tie = extrude(tie_plan, 14.4 inch, both: true)
+  ankle_hole = hole(place(origin: [60 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [0, 0], d: 3.06 inch)
+  color sole.sides "#4b3323"
+  color step.sides "#4b3323"
+  color upright.sides "#4b3323"
+  color other_upright.upright.sides "#4b3323"
+  color rib.sides "#4b3323"
+  color other_rib.rib.sides "#4b3323"
+  color middle_rib.sides "#4b3323"
+  color tie.start + tie.end "#4b3323"
+  frame ankle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,36 @@
+partdown 3
+part "Finger segment" {
+  material "Baltic birch plywood" (density: 680 kg/m3)
+  color "#c9a06c"
+  made by cnc_router then glue then coat
+  or made by laser
+  param len = 7 inch in 4.6..9 inch "Joint to joint"
+  param inner: count = 0 in 0..1 "Fits inside its neighbors"
+  param pin_d = 1.1 inch in 0.8..1.4 inch "Hinge pin"
+  let t = 0.6 inch
+  let gap = [1 inch, 0.3 inch][inner]
+
+  // Twin side plates carry the hinge at each end.
+  sketch side_plan on yz(gap) { plate = slot(from: [0, 0], to: [0, -len], width: 3.2 inch) }
+  side_plate = extrude(side_plan, t)
+  other_plate = mirror(side_plate, across: yz)
+  // The front plate ties the side plates together.
+  sketch tie_plan on xz(1.1 inch) { tie = rect(3.2 inch, len - 4.1 inch, center: [0, -len / 2 - 0.05 inch]) }
+  tie_plate = extrude(tie_plan, 0.5 inch)
+  hinge_holes = hole(place(origin: [4 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [[0, 0], [0, -len]], d: pin_d + 0.06 inch)
+  // The white strip stands in for the tendon that pulls the finger straight.
+  sketch strap_plan on xz(1.6 inch) { strap = polygon([[-0.65 inch, -1.2 inch], [0.65 inch, -1.2 inch], [0.65 inch, -len / 2 - 0.4 inch], [0.42 inch, -len / 2 - 0.8 inch], [0.42 inch, 1.1 inch - len], [-0.65 inch, 1.1 inch - len]]) }
+  strap = extrude(strap_plan, 0.15 inch)
+  // Two legs hold the guide loop off the strip.
+  sketch leg_plan on xz(1.5 inch) { legs = rect(0.45 inch, 0.7 inch, center: [-1.3 inch, -2.55 inch]) + rect(0.45 inch, 0.7 inch, center: [1.3 inch, -2.55 inch]) }
+  legs = extrude(leg_plan, 0.5 inch)
+  sketch loop_plan on xz(1.9 inch) { ring = rect(3.3 inch, 1.8 inch, center: [0, -2.6 inch], corner: 0.4 inch) - rect(2 inch, 0.75 inch, center: [0, -2.6 inch], corner: 0.18 inch) }
+  loop = extrude(loop_plan, 0.45 inch)
+
+  color side_plate.sides "#4b3323"
+  color other_plate.side_plate.sides "#4b3323"
+  color loop.sides "#4b3323"
+  color strap "#efe6d6"
+  frame prox = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame dist = place(origin: [0, 0, -len], z: [1, 0, 0], x: [0, 1, 0])
+}

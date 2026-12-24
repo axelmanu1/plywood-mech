@@ -1,0 +1,15 @@
+partdown 3
+part "Tendon drum" {
+  material "ABS"
+  color "#5f78cf"
+  made by print(walls: 4, infill: 25)
+  or made by turn, material "PA12"
+  param d = 3.3 inch in 2..14 inch "Flange diameter"
+  param width = 2.4 inch in 1.5..24 inch "Width"
+  param bore = 0.96 inch in 0.5..4 inch "Bore"
+  let f = min(0.12 * d, 0.2 * width)
+  // Three flanges leave two grooves for the cord.
+  sketch half_plan on xz { half = rect(d * 0.38 - bore / 2, width, center: [d * 0.19 + bore / 4, 0]) + rect(d / 2 - bore / 2, f, center: [d / 4 + bore / 4, width / 2 - f / 2]) + rect(d / 2 - bore / 2, f, center: [d / 4 + bore / 4, f / 2 - width / 2]) + rect(d / 2 - bore / 2, f, center: [d / 4 + bore / 4, 0]) }
+  drum = revolve(half_plan, axis: y)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

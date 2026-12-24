@@ -1,0 +1,19 @@
+partdown 3
+assembly "Finger" {
+  param first = 7 inch in 5..9 inch "First segment"
+  param second = 5.6 inch in 4.6..8 inch "Second segment"
+  use knuckle = part("knuckle.part")
+  use lower = part("finger_segment.part", len: first)
+  use middle = part("finger_segment.part", len: second, inner: 1)
+  use end = part("finger_end.part")
+  use tip = part("finger_tip.part")
+  use pins = part("pin.part", copies: 3)
+  joint curl = revolute(knuckle.dist, lower.prox, same_way: true, limit: 0..75 deg, at: 16 deg)
+  // The outer two joints follow the first, as one tendon would pull them.
+  joint middle_curl = revolute(lower.dist, middle.prox, same_way: true, follows: curl, ratio: 1.1, at: 17.6 deg)
+  joint tip_curl = revolute(middle.dist, end.prox, same_way: true, follows: curl, ratio: 0.8, at: 12.8 deg)
+  joint tip_fix = fixed(end.tip_seat, tip.seat, same_way: true)
+  joint pin_a = fixed(knuckle.dist, pins[0].middle, same_way: true)
+  joint pin_b = fixed(lower.dist, pins[1].middle, same_way: true)
+  joint pin_c = fixed(middle.dist, pins[2].middle, same_way: true)
+}

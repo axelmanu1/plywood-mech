@@ -1,0 +1,14 @@
+partdown 3
+part "Felt pad" {
+  material "Wool felt" (density: 300 kg/m3)
+  color "#7d766f"
+  made by cut then glue
+  or made by laser
+  param width = 13.6 inch in 4..24 inch "Width"
+  param height = 5.2 inch in 3..24 inch "Height"
+  param t = 0.7 inch in 0.4..4 inch "Thickness"
+  sketch plan on xy { pad = rect(width, height, corner: min(width, height) / 6) }
+  pad = extrude(plan, t)
+  soft = fillet(edges(pad.top, pad.sides), t * 0.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

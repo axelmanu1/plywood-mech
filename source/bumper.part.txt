@@ -1,0 +1,11 @@
+partdown 3
+part "Toe bumper" {
+  material "PETG"
+  color "#ff7a1a"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param height = 3 inch in 2..4 inch "Height"
+  sketch plan on xy(-8 inch) { band = (offset(polygon([[-6.5 inch, -22 inch], [6.5 inch, -22 inch], [9 inch, -16 inch], [8 inch, 9 inch], [5 inch, 14 inch], [-5 inch, 14 inch], [-8 inch, 9 inch], [-9 inch, -16 inch]], corner: 1 inch), 1.1 inch) - offset(polygon([[-6.5 inch, -22 inch], [6.5 inch, -22 inch], [9 inch, -16 inch], [8 inch, 9 inch], [5 inch, 14 inch], [-5 inch, 14 inch], [-8 inch, 9 inch], [-9 inch, -16 inch]], corner: 1 inch), 0.02 inch)) & rect(30 inch, 13 inch, center: [0, -18.5 inch]) }
+  band = extrude(plan, height)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Slewing ring" {
+  material "1018 steel"
+  color "#2a2623"
+  made by turn then coat
+  or made by machine
+  param d = 9 inch in 4..30 inch "Diameter"
+  param h = 0.75 inch in 0.5..2 inch "Height"
+  param bore = 4 inch in 1..20 inch "Bore"
+  sketch plan on xy { ring = circle(d: d) - circle(d: bore) }
+  ring = extrude(plan, h)
+  frame low = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame high = place(origin: [0, 0, h], z: [0, 0, 1], x: [1, 0, 0])
+}

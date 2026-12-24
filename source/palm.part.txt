@@ -1,0 +1,39 @@
+partdown 3
+part "Palm" {
+  material "Baltic birch plywood" (density: 680 kg/m3)
+  color "#c9a06c"
+  made by cnc_router then glue then coat
+  or made by laser
+  param t = 1.2 inch in 1..1.2 inch "Palm plate thickness"
+  // The lobe on one side faces the thumb square on.
+  sketch plan on xz { palm = polygon([[-5.5 inch, -0.6 inch], [5.5 inch, -0.6 inch], [8.4 inch, -2.5 inch], [8.4 inch, -15.2 inch], [-8.4 inch, -15.2 inch], [-8.4 inch, -9.4 inch], [-13.6 inch, -5.03 inch], [-9 inch, -1.8 inch]], corner: 0.3 inch) }
+  plate = extrude(plan, t, both: true)
+  sketch disc_plan on xy { disc = circle(d: 10 inch) }
+  wrist_disc = extrude(disc_plan, 1.25 inch, down: true)
+  // Gussets brace the palm against the wrist disc.
+  sketch gusset_plan on yz(2.8 inch) { gusset = polygon([[0, -1 inch], [3.9 inch, -1 inch], [3.9 inch, -2 inch], [0.5 inch, -6.4 inch], [0, -6.4 inch]]) }
+  gusset = extrude(gusset_plan, 1 inch)
+  other_gusset = mirror(gusset, across: yz)
+  // Edge rails have the notched look of slotted plywood.
+  sketch rail_plan on yz(8.4 inch) { rail = rect(4 inch, 12 inch, center: [0.2 inch, -8.9 inch], corner: 0.3 inch) - rect(1 inch, 1.6 inch, center: [-1.6 inch, -6 inch]) - rect(1 inch, 1.6 inch, center: [-1.6 inch, -11.5 inch]) - rect(1 inch, 1.6 inch, center: [2 inch, -6 inch]) - rect(1 inch, 1.6 inch, center: [2 inch, -11.5 inch]) }
+  rail = extrude(rail_plan, 0.9 inch)
+  sketch short_rail_plan on yz(-9.3 inch) { rail = rect(4 inch, 3.9 inch, center: [0.2 inch, -12.9 inch], corner: 0.3 inch) - rect(1 inch, 1.4 inch, center: [-1.6 inch, -12.9 inch]) - rect(1 inch, 1.4 inch, center: [2 inch, -12.9 inch]) }
+  short_rail = extrude(short_rail_plan, 0.9 inch)
+  sketch slot_plan on xz { slots = repeat(rect(0.6 inch, 2 inch, center: [0, -13.6 inch]), at: [[-4.2 inch, 0], [0, 0], [4.2 inch, 0]]) }
+  slots = cut(slot_plan)
+  sketch strap_plan on xz(0.6 inch) { straps = repeat(rect(1.3 inch, 3 inch, center: [0, -11 inch]), at: [[-6.2 inch, 0], [-2.1 inch, 0], [2.1 inch, 0], [6.2 inch, 0]]) }
+  straps = extrude(strap_plan, 0.15 inch)
+  color plate.sides "#4b3323"
+  color rail.sides "#4b3323"
+  color short_rail.sides "#4b3323"
+  color gusset.sides "#4b3323"
+  color wrist_disc.sides "#4b3323"
+  color slots.walls "#4b3323"
+  color straps "#efe6d6"
+  frame wrist = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame finger_a = place(origin: [-6.3 inch, 0, -17.5 inch], z: [sin(4 deg), 0, cos(4 deg)], x: [cos(4 deg), 0, -sin(4 deg)])
+  frame finger_b = place(origin: [-2.1 inch, 0, -17.7 inch], z: [sin(1 deg), 0, cos(1 deg)], x: [cos(1 deg), 0, -sin(1 deg)])
+  frame finger_c = place(origin: [2.1 inch, 0, -17.6 inch], z: [-sin(1 deg), 0, cos(1 deg)], x: [cos(1 deg), 0, sin(1 deg)])
+  frame finger_d = place(origin: [6.3 inch, 0, -17.2 inch], z: [-sin(4 deg), 0, cos(4 deg)], x: [cos(4 deg), 0, sin(4 deg)])
+  frame thumb = place(origin: [-11.5 inch, 0, -9.5 inch], z: [sin(40 deg), 0, cos(40 deg)], x: [cos(40 deg), 0, -sin(40 deg)])
+}

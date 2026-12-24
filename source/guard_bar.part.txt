@@ -1,0 +1,11 @@
+partdown 3
+part "Cockpit guard bar" {
+  material "1018 steel"
+  color "#ff7a1a"
+  made by saw then bend then coat
+  or made by weld
+  param d = 1.8 inch in 1.2..2.5 inch "Tube diameter"
+  // A padded bar closes the open front at chest height.
+  bar = tube(along: [[-18.98 inch, 0, 0], [-15.5 inch, 0, 0], [-12 inch, -2.5 inch, 0], [12 inch, -2.5 inch, 0], [15.5 inch, 0, 0], [18.98 inch, 0, 0]], d: d, wall: 0.15 inch, bend: 2 inch)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

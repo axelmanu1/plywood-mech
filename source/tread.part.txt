@@ -1,0 +1,11 @@
+partdown 3
+part "Foot tread" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#2a2623"
+  made by mold
+  or made by waterjet
+  param t = 1 inch in 0.5..1 inch "Thickness"
+  sketch plan on xy(-9 inch) { tread = offset(polygon([[-6.5 inch, -22 inch], [6.5 inch, -22 inch], [9 inch, -16 inch], [8 inch, 9 inch], [5 inch, 14 inch], [-5 inch, 14 inch], [-8 inch, 9 inch], [-9 inch, -16 inch]], corner: 1 inch), -0.3 inch) - repeat(rect(20 inch, 0.8 inch), at: row(from: [0, -18 inch], to: [0, 10 inch], count: 8)) + rect(5 inch, 32 inch, center: [0, -4 inch]) }
+  tread = extrude(plan, t)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

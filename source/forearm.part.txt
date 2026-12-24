@@ -1,0 +1,37 @@
+partdown 3
+part "Forearm" {
+  material "Baltic birch plywood" (density: 680 kg/m3)
+  color "#c9a06c"
+  made by cnc_router then glue then coat
+  or made by laser
+  param t = 1.25 inch in 1..1.25 inch "Side plate thickness"
+  sketch side_plan on yz(4 inch - t) { plate = circle(d: 9.5 inch) + polygon([[-4.6 inch, 0], [-5 inch, -9 inch], [-3.7 inch, -22.5 inch], [3.7 inch, -22.5 inch], [6 inch, -10 inch], [4.6 inch, 0]], corner: 0.6 inch) }
+  side_plate = extrude(side_plan, t)
+  // A second layer stiffens the outside.
+  sketch layer_plan on yz(4 inch) { layer = polygon([[-4 inch, -8.5 inch], [-2.8 inch, -21 inch], [2.8 inch, -21 inch], [4.8 inch, -11 inch], [3.6 inch, -8.5 inch]], corner: 0.5 inch) }
+  layer = extrude(layer_plan, 0.75 inch)
+  other_side = mirror(side_plate + layer, across: yz)
+  // Cross panels are tenoned right through the sides.
+  sketch panel_plan on yz { panels = rect(1 inch, 11 inch, center: [-2.7 inch, -14 inch]) + rect(1 inch, 11 inch, center: [2.4 inch, -14 inch]) }
+  panels = extrude(panel_plan, 7 inch, both: true)
+  sketch tenon_plan on yz { tenons = repeat(rect(1 inch, 1.8 inch, center: [0, 0]), at: [[-2.7 inch, -11 inch], [-2.4 inch, -17 inch], [2.4 inch, -11 inch], [2.4 inch, -17 inch]]) }
+  tenons = extrude(tenon_plan, 10.4 inch, both: true)
+  sketch disc_plan on xy(-22.25 inch) { disc = circle(d: 10 inch) }
+  wrist_disc = extrude(disc_plan, 1.25 inch, down: true)
+  sketch window_plan on yz { window = slot(from: [0, -9.5 inch], to: [0, -18.5 inch], width: 2.6 inch) }
+  window = cut(window_plan)
+  elbow_hole = hole(place(origin: [30 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [0, 0], d: 2.56 inch)
+  sketch strap_plan on xz(3.2 inch) { straps = rect(1.3 inch, 10.8 inch, center: [-1.5 inch, -14 inch]) + rect(1.3 inch, 10.8 inch, center: [1.5 inch, -14 inch]) }
+  straps = extrude(strap_plan, 0.2 inch)
+  color side_plate.sides "#4b3323"
+  color other_side.side_plate.sides "#4b3323"
+  color layer.sides "#4b3323"
+  color other_side.layer.sides "#4b3323"
+  color tenons.start + tenons.end "#4b3323"
+  color wrist_disc.sides "#4b3323"
+  color window.walls "#4b3323"
+  color straps "#efe6d6"
+  frame prox = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dist = place(origin: [0, 0, -23.5 inch], z: [0, 0, -1], x: [1, 0, 0])
+}

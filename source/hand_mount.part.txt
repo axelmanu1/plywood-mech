@@ -1,0 +1,23 @@
+partdown 3
+part "Hand bar" {
+  material "PETG"
+  color "#ff7a1a"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param width = 13.2 inch in 12..13.2 inch "Between the brackets"
+  sketch bracket_plan on yz(width / 2) { bracket = polygon([[-0.6 inch, -1.8 inch], [-4.6 inch, -2.2 inch], [-5 inch, -6 inch], [-4 inch, -7.6 inch], [-4.8 inch, -9 inch], [-4.6 inch, -11 inch], [-3 inch, -11.7 inch], [-1.4 inch, -11 inch], [-0.6 inch, -8.5 inch]], corner: 0.35 inch) }
+  bracket = extrude(bracket_plan, 1 inch)
+  other_bracket = mirror(bracket, across: yz)
+  // The fat ribbed bar crosses the back of the hand, as in the photo.
+  sketch bar_plan on yz { bar = rect(2.7 inch, 2.9 inch, center: [-3.4 inch, -4.3 inch], corner: 0.7 inch) }
+  bar = extrude(bar_plan, width + 0.2 inch, both: true)
+  sketch base_plan on xz(0.6 inch) { base = rect(width + 0.2 inch, 5.6 inch, center: [0, -4.7 inch]) }
+  base = extrude(base_plan, 0.55 inch)
+  shaft_hole = hole(place(origin: [9 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [-3 inch, -9.8 inch], d: 0.96 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft = place(origin: [0, -3 inch, -9.8 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame drums = place(origin: [-4.95 inch, -3 inch, -9.8 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame drums_b = place(origin: [-1.65 inch, -3 inch, -9.8 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame drums_c = place(origin: [1.65 inch, -3 inch, -9.8 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame drums_d = place(origin: [4.95 inch, -3 inch, -9.8 inch], z: [1, 0, 0], x: [0, 1, 0])
+}
