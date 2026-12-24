@@ -5,18 +5,18 @@ part "Forearm" {
   made by cnc_router then glue then coat
   or made by laser
   param t = 1.25 inch in 1..1.25 inch "Side plate thickness"
-  sketch side_plan on yz(4 inch - t) { plate = circle(d: 9.5 inch) + polygon([[-4.6 inch, 0], [-5 inch, -9 inch], [-3.7 inch, -22.5 inch], [3.7 inch, -22.5 inch], [6 inch, -10 inch], [4.6 inch, 0]], corner: 0.6 inch) }
+  sketch side_plan on yz(3.6 inch - t) { plate = circle(d: 9 inch) + polygon([[-4.6 inch, 0], [-5 inch, -9 inch], [-3.7 inch, -22.5 inch], [3.7 inch, -22.5 inch], [6 inch, -10 inch], [4.6 inch, 0]], corner: 0.6 inch) }
   side_plate = extrude(side_plan, t)
   // A second layer stiffens the outside.
-  sketch layer_plan on yz(4 inch) { layer = polygon([[-4 inch, -8.5 inch], [-2.8 inch, -21 inch], [2.8 inch, -21 inch], [4.8 inch, -11 inch], [3.6 inch, -8.5 inch]], corner: 0.5 inch) }
+  sketch layer_plan on yz(3.6 inch) { layer = polygon([[-4 inch, -8.5 inch], [-2.8 inch, -21 inch], [2.8 inch, -21 inch], [4.8 inch, -11 inch], [3.6 inch, -8.5 inch]], corner: 0.5 inch) }
   layer = extrude(layer_plan, 0.75 inch)
   other_side = mirror(side_plate + layer, across: yz)
   // Cross panels are tenoned right through the sides.
   sketch panel_plan on yz { panels = rect(1 inch, 11 inch, center: [-2.7 inch, -14 inch]) + rect(1 inch, 11 inch, center: [2.4 inch, -14 inch]) }
-  panels = extrude(panel_plan, 7 inch, both: true)
+  panels = extrude(panel_plan, 6 inch, both: true)
   sketch tenon_plan on yz { tenons = repeat(rect(1 inch, 1.8 inch, center: [0, 0]), at: [[-2.7 inch, -11 inch], [-2.4 inch, -17 inch], [2.4 inch, -11 inch], [2.4 inch, -17 inch]]) }
-  tenons = extrude(tenon_plan, 10.4 inch, both: true)
-  sketch disc_plan on xy(-22.25 inch) { disc = circle(d: 10 inch) }
+  tenons = extrude(tenon_plan, 9.4 inch, both: true)
+  sketch disc_plan on xy(-22.25 inch) { disc = circle(d: 9.4 inch) }
   wrist_disc = extrude(disc_plan, 1.25 inch, down: true)
   sketch window_plan on yz { window = slot(from: [0, -9.5 inch], to: [0, -18.5 inch], width: 2.6 inch) }
   window = cut(window_plan)

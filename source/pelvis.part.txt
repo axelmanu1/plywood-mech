@@ -4,31 +4,25 @@ part "Pelvis" {
   color "#c9a06c"
   made by cnc_router then glue then coat
   or made by laser
-  param t = 1.5 inch in 1..1.5 inch "Plate thickness"
-  // Four hangers reach down inside the thighs.
-  sketch hanger_plan on yz(7.5 inch) { hanger = circle(d: 11 inch) + polygon([[-5.5 inch, 0], [-8 inch, 7 inch], [-8 inch, 9.6 inch], [8.6 inch, 9.6 inch], [8.6 inch, 7 inch], [5.5 inch, 0]]) }
-  hanger = extrude(hanger_plan, t)
-  sketch outer_plan on yz(17 inch) { hanger = circle(d: 11 inch) + polygon([[-5.5 inch, 0], [-8 inch, 7 inch], [-8 inch, 9.6 inch], [8.6 inch, 9.6 inch], [8.6 inch, 7 inch], [5.5 inch, 0]]) }
-  outer = extrude(outer_plan, t)
-  other_hangers = mirror(hanger + outer, across: yz)
-  sketch deck_plan on xy(8.75 inch) { deck = rect(42 inch, 19 inch, corner: 2.5 inch) }
+  param t = 1.25 inch in 1..1.5 inch "Plate thickness"
+  // Two plates, front and back, hold the pins that let each leg swing sideways.
+  let outline_shape = formula(w, is: circle(r: 2.6 inch, center: [-9 inch, 0]) + circle(r: 2.6 inch, center: [9 inch, 0]) + polygon([[-11.6 inch, 0], [-12.4 inch, 5 inch], [-9 inch, 9.5 inch], [9 inch, 9.5 inch], [12.4 inch, 5 inch], [11.6 inch, 0], [6.4 inch, 0], [3.6 inch, 4 inch], [-3.6 inch, 4 inch], [-6.4 inch, 0]]))
+  sketch front_plan on xz(4.6 inch) { plate = outline_shape(1) }
+  front_plate = extrude(front_plan, t)
+  sketch back_plan on xz(-5.85 inch) { plate = outline_shape(1) - slot(from: [-5 inch, 6.6 inch], to: [5 inch, 6.6 inch], width: 1.8 inch) }
+  back_plate = extrude(back_plan, t)
+  sketch deck_plan on xy(9.5 inch - t) { deck = rect(18.6 inch, 13 inch, corner: 1.6 inch) }
   deck = extrude(deck_plan, t)
-  sketch panel_plan on yz { panels = rect(1.25 inch, 5 inch, center: [-7.4 inch, 6.8 inch]) + rect(1.25 inch, 5 inch, center: [7.4 inch, 6.8 inch]) }
-  panels = extrude(panel_plan, 39.4 inch, both: true)
-  // Belt loops echo the strap guides on the fingers.
-  sketch loop_plan on xz(8 inch) { loops = repeat(rect(5 inch, 3.6 inch, center: [0, 6.8 inch], corner: 0.8 inch) - rect(3 inch, 1.4 inch, center: [0, 6.8 inch], corner: 0.3 inch), at: [[-17 inch, 0], [17 inch, 0]]) }
-  loops = extrude(loop_plan, 1 inch)
-  hip_holes = hole(place(origin: [60 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [0, 0], d: 3.06 inch)
-  color hanger.sides "#4b3323"
-  color outer.sides "#4b3323"
-  color other_hangers.hanger.sides "#4b3323"
-  color other_hangers.outer.sides "#4b3323"
+  sketch web_plan on yz(3 inch) { web = rect(11.4 inch, 5 inch, center: [0, 6.6 inch]) }
+  web = extrude(web_plan, t)
+  other_web = mirror(web, across: yz)
+  hip_holes = hole(place(origin: [0, 60 inch, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [[-9 inch, 0], [9 inch, 0]], d: 2.56 inch)
+  color front_plate.sides "#4b3323"
+  color back_plate.sides "#4b3323"
   color deck.sides "#4b3323"
-  color loops.sides "#4b3323"
-  color panels.start + panels.end "#4b3323"
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame waist = place(origin: [0, 0, 10.25 inch], z: [0, 0, 1], x: [1, 0, 0])
-  frame hip_left = place(origin: [13 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  frame hip_right = place(origin: [-13 inch, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
-  frame belt = place(origin: [0, -8.05 inch, 6.8 inch], z: [0, -1, 0], x: [1, 0, 0])
+  frame waist = place(origin: [0, 0, 9.5 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_left = place(origin: [9 inch, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
+  frame hip_right = place(origin: [-9 inch, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
+  frame belt = place(origin: [0, -5.85 inch, 6.2 inch], z: [0, -1, 0], x: [1, 0, 0])
 }

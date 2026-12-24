@@ -1,23 +1,24 @@
 partdown 3
 assembly "Arm" {
   param elbow_bend = 38 deg in 0..100 deg "Elbow bend"
-  param arm_out = 9 deg in 0..45 deg "Arm out to the side"
+  param arm_out = 14 deg in 14..45 deg "Arm out to the side"
   use shoulder = part("shoulder.part")
   use cover = part("shoulder_cover.part")
-  use roll_pin = part("pin.part", d: 3 inch, length: 11.8 inch, cap: 0.7 inch)
+  use roll_pin = part("pin.part", d: 3 inch, length: 11.3 inch, cap: 0.7 inch)
   use upper = part("upper_arm.part")
-  use elbow_pin = part("pin.part", d: 2.5 inch, length: 13.3 inch, cap: 0.6 inch)
+  use elbow_pin = part("pin.part", d: 2.5 inch, length: 11.8 inch, cap: 0.6 inch)
   use elbow_gears = part("joint_gear.part", copies: 2)
   use forearm = part("forearm.part")
-  use guard = part("guard.part")
+  use guard = part("guard.part", half: 5.4 inch, front: 6.2 inch)
   use wrist_ring = part("slew_ring.part")
   use hand = assembly("hand.asm")
   joint cover_fix = fixed(shoulder.origin, cover.origin, same_way: true)
   joint roll_pin_fix = fixed(shoulder.roll, roll_pin.middle, same_way: true)
-  joint roll = revolute(shoulder.roll, upper.roll, same_way: true, limit: 0..45 deg, at: arm_out)
+  // why: any closer in, the thumb of a hanging arm would touch the thigh.
+  joint roll = revolute(shoulder.roll, upper.roll, same_way: true, limit: 14..45 deg, at: arm_out)
   joint elbow_pin_fix = fixed(upper.dist, elbow_pin.middle, same_way: true)
-  joint gear_out = fixed(upper.dist, elbow_gears[0].inner, same_way: true, offset_a: place(origin: [0, 0, 5.8 inch], z: [0, 0, 1], x: [1, 0, 0]))
-  joint gear_in = fixed(upper.dist, elbow_gears[1].inner, same_way: true, offset_a: place(origin: [0, 0, -5.8 inch], z: [0, 0, -1], x: [1, 0, 0]))
+  joint gear_out = fixed(upper.dist, elbow_gears[0].inner, same_way: true, offset_a: place(origin: [0, 0, 5.05 inch], z: [0, 0, 1], x: [1, 0, 0]))
+  joint gear_in = fixed(upper.dist, elbow_gears[1].inner, same_way: true, offset_a: place(origin: [0, 0, -5.05 inch], z: [0, 0, -1], x: [1, 0, 0]))
   joint elbow = revolute(upper.dist, forearm.prox, same_way: true, limit: -100..0 deg, at: -elbow_bend)
   joint guard_fix = fixed(forearm.origin, guard.seat, same_way: true, offset_a: place(origin: [0, 0, -9 inch], z: [0, 0, 1], x: [1, 0, 0]))
   joint ring_fix = fixed(forearm.dist, wrist_ring.low, same_way: true)

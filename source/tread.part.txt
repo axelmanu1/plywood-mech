@@ -4,8 +4,8 @@ part "Foot tread" {
   color "#2a2623"
   made by mold
   or made by waterjet
-  param t = 1 inch in 0.5..1 inch "Thickness"
-  sketch plan on xy(-9 inch) { tread = offset(polygon([[-6.5 inch, -22 inch], [6.5 inch, -22 inch], [9 inch, -16 inch], [8 inch, 9 inch], [5 inch, 14 inch], [-5 inch, 14 inch], [-8 inch, 9 inch], [-9 inch, -16 inch]], corner: 1 inch), -0.3 inch) - repeat(rect(20 inch, 0.8 inch), at: row(from: [0, -18 inch], to: [0, 10 inch], count: 8)) + rect(5 inch, 32 inch, center: [0, -4 inch]) }
+  param t = 1 inch in 0.5..1.5 inch "Thickness"
+  sketch plan on xy(-9 inch - t) { tread = offset(polygon([[-5 inch, -18.5 inch], [5 inch, -18.5 inch], [6.8 inch, -14 inch], [6 inch, 7.5 inch], [4 inch, 11 inch], [-4 inch, 11 inch], [-6 inch, 7.5 inch], [-6.8 inch, -14 inch]], corner: 1 inch), -0.3 inch) - repeat(rect(20 inch, 0.8 inch), at: row(from: [0, -15 inch], to: [0, 7.5 inch], count: 7)) + rect(4 inch, 26 inch, center: [0, -4 inch]) }
   tread = extrude(plan, t)
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

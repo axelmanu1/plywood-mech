@@ -1,0 +1,18 @@
+partdown 3
+part "Ankle block" {
+  material "Baltic birch plywood" (density: 680 kg/m3)
+  color "#c9a06c"
+  made by cnc_router then glue then coat
+  or made by laser
+  param t = 1.25 inch in 1..1.5 inch "Plate thickness"
+  // why: it lets the foot tilt sideways as well as forward.
+  sketch side_plan on yz { side = circle(r: 2.8 inch) + polygon([[-2.7 inch, 0], [-4.2 inch, -3 inch], [-4.2 inch, -6.1 inch], [4.2 inch, -6.1 inch], [4.2 inch, -3 inch], [2.7 inch, 0]]) }
+  body = extrude(side_plan, 4.6 inch, both: true)
+  sketch front_plan on xz { front = circle(r: 1.9 inch, center: [0, -4.2 inch]) + polygon([[-1.9 inch, -4.2 inch], [-2.4 inch, -3 inch], [-2.4 inch, 4 inch], [2.4 inch, 4 inch], [2.4 inch, -3 inch], [1.9 inch, -4.2 inch]]) }
+  trim = cut(front_plan, outside: true)
+  roll_hole = hole(place(origin: [0, 60 inch, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [0, 4.2 inch], d: 2.06 inch)
+  pitch_hole = hole(place(origin: [60 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [0, 0], d: 3.06 inch)
+  color body.sides "#4b3323"
+  frame pitch = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame roll = place(origin: [0, 0, -4.2 inch], z: [0, -1, 0], x: [0, 0, 1])
+}

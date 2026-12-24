@@ -1,64 +1,64 @@
 partdown 3
-part "Cockpit frame" {
+part "Chest and spine" {
   material "Baltic birch plywood" (density: 680 kg/m3)
   color "#c9a06c"
   made by cnc_router then glue then coat
   or made by laser
-  param t = 1.5 inch in 1..1.5 inch "Side plate thickness"
-  // The front is notched away so the pilot can see out and climb in.
-  sketch side_plan on yz(19 inch) { plate = polygon([[-16 inch, 0], [-24.6 inch, 7 inch], [-24.6 inch, 24 inch], [-12 inch, 28 inch], [-8 inch, 35 inch], [-10.5 inch, 47 inch], [-17.5 inch, 50 inch], [-16 inch, 58.5 inch], [12.5 inch, 58.5 inch], [19.5 inch, 50 inch], [19.5 inch, 10 inch], [12.5 inch, 0]], corner: 1.4 inch) }
-  side_plate = extrude(side_plan, t)
-  sketch layer_plan on yz(20.5 inch) { layer = circle(d: 21 inch, center: [2 inch, 44 inch]) + polygon([[-22.6 inch, 8.5 inch], [-22.6 inch, 21.6 inch], [-9 inch, 26 inch], [-4 inch, 36 inch], [12 inch, 40 inch], [17.4 inch, 34 inch], [17.4 inch, 11 inch], [11.5 inch, 2.6 inch], [-15.4 inch, 2.6 inch]], corner: 1.2 inch) }
+  param t = 1.25 inch in 1..1.5 inch "Plate thickness"
+  // The chest tapers to a narrow waist, so the robot looks lean.
+  let chest = formula(w, is: polygon([[-6 inch, 16 inch], [6 inch, 16 inch], [8.6 inch, 19 inch], [13.6 inch, 31 inch], [13.6 inch, 40.5 inch], [9.6 inch, 44 inch], [-9.6 inch, 44 inch], [-13.6 inch, 40.5 inch], [-13.6 inch, 31 inch], [-8.6 inch, 19 inch]], corner: 1 inch))
+  sketch front_plan on xz(5.75 inch) { plate = chest(1) - repeat(slot(from: [0, 21.5 inch], to: [0, 30.5 inch], width: 1.5 inch), at: [[-7.6 inch, 2.4 inch], [7.6 inch, 2.4 inch]]) }
+  front_plate = extrude(front_plan, t)
+  sketch back_plan on xz(-7 inch) { plate = chest(1) - repeat(slot(from: [-5.5 inch, 0], to: [5.5 inch, 0], width: 1.4 inch), at: row(from: [0, 24 inch], to: [0, 37 inch], count: 5)) }
+  back_plate = extrude(back_plan, t)
+  sketch layer_plan on xz(7 inch) { layer = polygon([[-5 inch, 18 inch], [5 inch, 18 inch], [6 inch, 20 inch], [6 inch, 33 inch], [11.8 inch, 33 inch], [11.8 inch, 39.6 inch], [8.6 inch, 42.4 inch], [-8.6 inch, 42.4 inch], [-11.8 inch, 39.6 inch], [-11.8 inch, 33 inch], [-6 inch, 33 inch], [-6 inch, 20 inch]], corner: 0.7 inch) }
   layer = extrude(layer_plan, 0.75 inch)
-  other_side = mirror(side_plate + layer, across: yz)
-  // Every cross panel is one straight strip between the sides.
-  sketch panel_plan on yz { panels = stroke([[-15.5 inch, 2.75 inch], [12.5 inch, 2.75 inch]], width: 1.5 inch) + stroke([[-16 inch, 2.4 inch], [-22.4 inch, 7.8 inch]], width: 1.5 inch) + stroke([[-22.4 inch, 7.2 inch], [-22.4 inch, 20.4 inch]], width: 1.5 inch) + stroke([[17.4 inch, 11 inch], [17.4 inch, 49 inch]], width: 1.5 inch) + stroke([[12 inch, 2.4 inch], [17.4 inch, 11.2 inch]], width: 1.5 inch) + stroke([[-14 inch, 56.6 inch], [11.4 inch, 56.6 inch]], width: 1.5 inch) + stroke([[17.4 inch, 48.8 inch], [11.2 inch, 56.6 inch]], width: 1.5 inch) + stroke([[-15.6 inch, 51 inch], [-14.6 inch, 57 inch]], width: 1.5 inch) }
-  panels = extrude(panel_plan, 39 inch, both: true)
-  sketch tenon_plan on yz { tenons = repeat(rect(3 inch, 1.5 inch), at: [[-10 inch, 2.75 inch], [6 inch, 2.75 inch], [-7 inch, 56.6 inch], [6 inch, 56.6 inch]]) + repeat(rect(1.5 inch, 3.4 inch), at: [[-22.4 inch, 11 inch], [-22.4 inch, 17.6 inch], [17.4 inch, 17 inch], [17.4 inch, 27 inch], [17.4 inch, 46 inch]]) }
-  tenons = extrude(tenon_plan, 43.8 inch, both: true)
-  sketch window_plan on yz { openings = polygon([[-17 inch, 9 inch], [-7 inch, 6 inch], [-7 inch, 21 inch], [-17 inch, 18.5 inch]], corner: 1.4 inch) + polygon([[-3 inch, 6 inch], [8.4 inch, 6 inch], [12.6 inch, 12 inch], [12.6 inch, 30 inch], [5 inch, 30 inch], [-3 inch, 22 inch]], corner: 1.6 inch)
-    bars = repeat(turn(rect(1 inch, 60 inch), -35 deg), at: row(from: [-31 inch, 18 inch], to: [29 inch, 18 inch], count: 16))
-    windows = openings - bars }
-  // why: bars across the windows are meant to keep the pilot's hands away from the arms.
-  windows = cut(window_plan)
-  sketch seat_plan on yz { seat = stroke([[-4 inch, 16.6 inch], [14 inch, 16.6 inch]], width: 1.5 inch) + stroke([[-4 inch, 2.6 inch], [-4 inch, 17.3 inch]], width: 1.5 inch) + stroke([[12.8 inch, 16 inch], [14.6 inch, 50 inch]], width: 1.5 inch) + stroke([[14.4 inch, 47 inch], [17.4 inch, 47 inch]], width: 1.5 inch) + stroke([[13 inch, 16.6 inch], [17.4 inch, 16.6 inch]], width: 1.5 inch) }
-  seat = extrude(seat_plan, 22 inch, both: true)
-  // Armrest consoles stand on the floor beside the seat.
-  sketch console_plan on yz(13 inch) { console = polygon([[-11 inch, 2.6 inch], [-5.5 inch, 2.6 inch], [1 inch, 22 inch], [6 inch, 23 inch], [6 inch, 26 inch], [-14 inch, 26 inch], [-14 inch, 23 inch], [-9.5 inch, 21 inch]], corner: 0.8 inch) }
-  console = extrude(console_plan, t)
-  other_console = mirror(console, across: yz)
-  sketch waist_plan on xy { disc = circle(d: 28 inch) }
-  waist_disc = extrude(waist_plan, 2.2 inch)
-  shoulder_holes = hole(place(origin: [60 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [2 inch, 44 inch], d: 4.06 inch)
-  // White strips and loops on the tub repeat the back of the hand.
-  sketch strap_plan on xz(23.15 inch) { straps = repeat(rect(3 inch, 12 inch, center: [0, 14 inch]), at: [[-13.5 inch, 0], [-4.5 inch, 0], [4.5 inch, 0], [13.5 inch, 0]]) }
-  straps = extrude(strap_plan, 0.3 inch)
-  sketch post_plan on xz(23 inch) { posts = repeat(rect(1 inch, 2 inch, center: [-2.6 inch, 14 inch]) + rect(1 inch, 2 inch, center: [2.6 inch, 14 inch]), at: [[-13.5 inch, 0], [-4.5 inch, 0], [4.5 inch, 0], [13.5 inch, 0]]) }
-  posts = extrude(post_plan, 1 inch)
-  sketch loop_plan on xz(23.8 inch) { loops = repeat(rect(7 inch, 4 inch, center: [0, 14 inch], corner: 0.9 inch) - rect(4.2 inch, 1.7 inch, center: [0, 14 inch], corner: 0.4 inch), at: [[-13.5 inch, 0], [-4.5 inch, 0], [4.5 inch, 0], [13.5 inch, 0]]) }
-  loops = extrude(loop_plan, 1 inch)
-  color side_plate.sides "#4b3323"
-  color other_side.side_plate.sides "#4b3323"
+  // Shelves between the plates show as ribs from the side.
+  sketch shelf_plan on xz { shelves = rect(12 inch, 1.25 inch, center: [0, 16.9 inch]) + rect(17.6 inch, 1.25 inch, center: [0, 23 inch]) + rect(22 inch, 1.25 inch, center: [0, 29 inch]) + rect(19 inch, 1.25 inch, center: [0, 43.2 inch]) }
+  shelves = extrude(shelf_plan, 12.4 inch, both: true)
+  sketch tenon_plan on xz { tenons = repeat(rect(2.6 inch, 1.25 inch), at: [[-6.4 inch, 43.2 inch], [6.4 inch, 43.2 inch], [-10 inch, 29 inch], [10 inch, 29 inch]]) }
+  tenons = extrude(tenon_plan, 14.6 inch, both: true)
+  // Upright cheeks carry the shoulder pins.
+  sketch cheek_plan on yz(13.6 inch - t) { cheek = rect(13 inch, 10 inch, center: [0, 35.8 inch], corner: 1 inch) }
+  cheek = extrude(cheek_plan, t)
+  other_cheek = mirror(cheek, across: yz)
+  shoulder_holes = hole(place(origin: [60 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [0, 36 inch], d: 3.06 inch)
+  // The spine is a stack of ribs on four posts, with blue spools between them.
+  sketch post_plan on xy { posts = repeat(rect(1.3 inch, 1.3 inch), at: mirrored([[4.4 inch, 3.2 inch]], across: both)) }
+  posts = extrude(post_plan, 17 inch)
+  sketch base_plan on xy { disc = rect(12.6 inch, 10 inch, corner: 2.6 inch) - circle(d: 2.06 inch) }
+  base = extrude(base_plan, 1.25 inch)
+  sketch rib_a_plan on xy(5.6 inch) { disc = rect(11.6 inch, 9.2 inch, corner: 2.4 inch) - circle(d: 2.06 inch) }
+  rib_a = extrude(rib_a_plan, 1.25 inch)
+  sketch rib_b_plan on xy(11.2 inch) { disc = rect(11.6 inch, 9.2 inch, corner: 2.4 inch) - circle(d: 2.06 inch) }
+  rib_b = extrude(rib_b_plan, 1.25 inch)
+  sketch neck_plan on xy(43.4 inch) { post = circle(d: 6.4 inch) }
+  neck_post = extrude(neck_plan, 3.6 inch)
+  // White straps under loops repeat the back of the hand.
+  sketch strap_plan on xz(7.75 inch) { straps = repeat(rect(2.2 inch, 12.4 inch, center: [0, 25.8 inch]), at: [[-3 inch, 0], [0, 0], [3 inch, 0]]) }
+  straps = extrude(strap_plan, 0.25 inch)
+  sketch stand_plan on xz(7.7 inch) { stands = rect(0.9 inch, 1.6 inch, center: [-4.8 inch, 22.6 inch]) + rect(0.9 inch, 1.6 inch, center: [4.8 inch, 22.6 inch]) + rect(0.9 inch, 1.6 inch, center: [-4.8 inch, 28.6 inch]) + rect(0.9 inch, 1.6 inch, center: [4.8 inch, 28.6 inch]) }
+  stands = extrude(stand_plan, 1.4 inch)
+  sketch loop_plan on xz(8.5 inch) { loops = repeat(rect(11 inch, 3 inch, corner: 0.8 inch) - rect(8.4 inch, 1.1 inch, corner: 0.3 inch), at: [[0, 22.6 inch], [0, 28.6 inch]]) }
+  loops = extrude(loop_plan, 0.9 inch)
+  color front_plate.sides "#4b3323"
+  color back_plate.sides "#4b3323"
   color layer.sides "#4b3323"
-  color other_side.layer.sides "#4b3323"
-  color tenons.start + tenons.end "#4b3323"
-  color windows.walls "#4b3323"
-  color console.sides "#4b3323"
-  color other_console.console.sides "#4b3323"
+  color base.sides "#4b3323"
+  color rib_a.sides "#4b3323"
+  color rib_b.sides "#4b3323"
   color loops.sides "#4b3323"
+  color cheek.sides "#4b3323"
+  color other_cheek.cheek.sides "#4b3323"
+  color tenons.start + tenons.end "#4b3323"
   color straps "#efe6d6"
   frame waist = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame shoulder_left = place(origin: [21.25 inch, 2 inch, 44 inch], z: [1, 0, 0], x: [0, 1, 0])
-  frame shoulder_right = place(origin: [-21.25 inch, 2 inch, 44 inch], z: [-1, 0, 0], x: [0, 1, 0])
-  frame neck = place(origin: [0, -1 inch, 57.35 inch], z: [0, 0, 1], x: [1, 0, 0])
-  frame sill = place(origin: [0, -22.4 inch, 20.4 inch], z: [0, 0, 1], x: [1, 0, 0])
-  frame cushion = place(origin: [0, 4 inch, 17.35 inch], z: [0, 0, 1], x: [1, 0, 0])
-  frame backrest = place(origin: [0, 12.93 inch, 32.7 inch], z: [0, -34, 1.8], x: [1, 0, 0])
-  frame grip_left = place(origin: [13.75 inch, -11 inch, 26 inch], z: [0, 0, 1], x: [1, 0, 0])
-  frame grip_right = place(origin: [-13.75 inch, -11 inch, 26 inch], z: [0, 0, 1], x: [1, 0, 0])
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame guard = place(origin: [0, -5 inch, 31 inch], z: [0, 0, 1], x: [1, 0, 0])
-  frame stop_left = place(origin: [13.75 inch, 1.5 inch, 26 inch], z: [0, 0, 1], x: [1, 0, 0])
-  frame stop_right = place(origin: [-13.75 inch, 1.5 inch, 26 inch], z: [0, 0, 1], x: [1, 0, 0])
-  frame pack = place(origin: [0, 18.15 inch, 30 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame shoulder_left = place(origin: [13.6 inch, 0, 36 inch], z: [1, 0, 0], x: [0, 1, 0])
+  frame shoulder_right = place(origin: [-13.6 inch, 0, 36 inch], z: [-1, 0, 0], x: [0, 1, 0])
+  frame neck = place(origin: [0, 0, 47 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame bar = place(origin: [0, -7.75 inch, 36.6 inch], z: [0, -1, 0], x: [1, 0, 0])
+  frame spool_a = place(origin: [0, 0, 3.425 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame spool_b = place(origin: [0, 0, 9.025 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame spool_c = place(origin: [0, 0, 14.36 inch], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,59 +1,762 @@
-{"title":"Try it","show":"world","format":"4.156","physics":8,"result":"simulated","place":"building_site","design":{"fixed":true},"actors":{"pilot":{"model":"woman","at":["torso",0,"110 mm","cushion.zmax - torso.zmin"],"facing":"-90 deg","pose":"sit_drive","poses":{"sit_drive":{"hand_l":["380 mm","345 mm","300 mm"]}}},"sam":{"model":"worker","at":["-2900 mm","-1500 mm",0],"facing":"25 deg"}},"camera":{"from":["-28 deg","7 deg"],"at":[0,"-300 mm","2150 mm"],"span":"7600 mm"},"scenes":[{"title":"Lift the reels","duration":"10 s","joints":{"neck":{"sound":"motor"},"waist":{"sound":"motor"},"left_shoulder":{"start":"-20 deg","sound":"motor"},"left_arm.elbow":{"start":"-20 deg","sound":"motor"},"left_arm.roll":{"start":"0 deg"},"left_arm.wrist":{"start":"0 deg"},"left_arm.hand.index.curl":{"start":"70 deg"},"left_arm.hand.long.curl":{"start":"74 deg"},"left_arm.hand.ring.curl":{"start":"71 deg"},"left_arm.hand.little.curl":{"start":"61 deg"},"left_arm.hand.thumb.curl":{"start":"0 deg"},"right_shoulder":{"start":"20 deg","sound":"motor"},"right_arm.elbow":{"start":"-20 deg","sound":"motor"},"right_arm.roll":{"start":"0 deg"},"right_arm.wrist":{"start":"0 deg"},"right_arm.hand.index.curl":{"start":"70 deg"},"right_arm.hand.long.curl":{"start":"74 deg"},"right_arm.hand.ring.curl":{"start":"71 deg"},"right_arm.hand.little.curl":{"start":"61 deg"},"right_arm.hand.thumb.curl":{"start":"0 deg"}},"expect":["reels on left_arm.hand.palm or right_arm.hand.palm or left_arm.hand.long.lower","pilot on torso"],"inputs":["3345 mm <= torso.zmax <= 3366 mm"],"props":{"reels":{"at":[0,"-736 mm","1519 mm"],"mass":"70 kg","material":"Birch plywood","shapes":[{"cylinder":["100 mm","3700 mm"],"turn":[0,"90 deg",0],"color":"#d9b27a","finish":"wood"},{"cylinder":["820 mm","40 mm"],"at":["-1770 mm",0,0],"turn":[0,"90 deg",0],"color":"#c99a5b","finish":"wood"},{"cylinder":["820 mm","40 mm"],"at":["-1470 mm",0,0],"turn":[0,"90 deg",0],"color":"#c99a5b","finish":"wood"},{"cylinder":["560 mm","260 mm"],"at":["-1620 mm",0,0],"turn":[0,"90 deg",0],"color":"#3f5fd0"},{"cylinder":["200 mm","60 mm"],"at":["-1820 mm",0,0],"turn":[0,"90 deg",0],"color":"#ff7a1a"},{"cylinder":["820 mm","40 mm"],"at":["1470 mm",0,0],"turn":[0,"90 deg",0],"color":"#c99a5b","finish":"wood"},{"cylinder":["820 mm","40 mm"],"at":["1770 mm",0,0],"turn":[0,"90 deg",0],"color":"#c99a5b","finish":"wood"},{"cylinder":["560 mm","260 mm"],"at":["1620 mm",0,0],"turn":[0,"90 deg",0],"color":"#3f5fd0"},{"cylinder":["200 mm","60 mm"],"at":["1820 mm",0,0],"turn":[0,"90 deg",0],"color":"#ff7a1a"}]}},"steps":[
-{"t":"0 s","for":"0.1 s","drive":"left_shoulder","to":"-20 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"left_arm.elbow","to":"-20 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"left_arm.roll","to":"0 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"left_arm.wrist","to":"0 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"left_arm.hand.thumb.curl","to":"0 deg","hold":"999 s","most":"300 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"left_arm.hand.index.curl","to":"70 deg","hold":"999 s","most":"70 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"left_arm.hand.long.curl","to":"74 deg","hold":"999 s","most":"70 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"left_arm.hand.ring.curl","to":"71 deg","hold":"999 s","most":"70 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"left_arm.hand.little.curl","to":"61 deg","hold":"999 s","most":"70 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"right_shoulder","to":"20 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"right_arm.elbow","to":"-20 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"right_arm.roll","to":"0 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"right_arm.wrist","to":"0 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"right_arm.hand.thumb.curl","to":"0 deg","hold":"999 s","most":"300 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"right_arm.hand.index.curl","to":"70 deg","hold":"999 s","most":"70 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"right_arm.hand.long.curl","to":"74 deg","hold":"999 s","most":"70 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"right_arm.hand.ring.curl","to":"71 deg","hold":"999 s","most":"70 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"right_arm.hand.little.curl","to":"61 deg","hold":"999 s","most":"70 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"waist","to":"0 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"neck","to":"0 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0.6 s","for":"2.6 s","drive":"left_shoulder","to":"-58 deg","hold":"999 s","most":"6000 N·m","button":"Lift the reels"},
-{"t":"0.6 s","for":"2.6 s","drive":"left_arm.elbow","to":"-95 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0.6 s","for":"2.6 s","drive":"right_shoulder","to":"58 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0.6 s","for":"2.6 s","drive":"right_arm.elbow","to":"-95 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"3 s","for":"0.8 s","drive":"neck","to":"25 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"3.4 s","actor":"sam","pose":"cheer","look":"reels"},
-{"t":"6.5 s","for":"2.6 s","drive":"left_shoulder","to":"-20 deg","hold":"999 s","most":"6000 N·m","button":"Lower them"},
-{"t":"6.5 s","for":"2.6 s","drive":"left_arm.elbow","to":"-20 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"6.5 s","for":"2.6 s","drive":"right_shoulder","to":"20 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"6.5 s","for":"2.6 s","drive":"right_arm.elbow","to":"-20 deg","hold":"999 s","most":"6000 N·m"}]},{"title":"Say hello","duration":"8 s","expect":["pilot on torso"],"inputs":[],"camera":{"from":["-18 deg","6 deg"],"at":[0,"-300 mm","2500 mm"],"span":"8200 mm"},"steps":[
-{"t":"0 s","for":"0.1 s","drive":"left_shoulder","to":"-20 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"left_arm.elbow","to":"-38 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"left_arm.roll","to":"9 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"left_arm.wrist","to":"0 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"left_arm.hand.thumb.curl","to":"16 deg","hold":"999 s","most":"70 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"right_arm.wrist","to":"0 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0 s","for":"0.1 s","drive":"waist","to":"0 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0.4 s","for":"1.4 s","drive":"right_shoulder","to":"85 deg","hold":"999 s","most":"6000 N·m","button":"Say hello"},
-{"t":"0.4 s","for":"1.4 s","drive":"right_arm.elbow","to":"-90 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0.4 s","for":"1.2 s","drive":"neck","to":"-25 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"1.8 s","for":"0.55 s","drive":"right_arm.roll","to":"30 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"2.4 s","for":"0.55 s","drive":"right_arm.roll","to":"2 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"3 s","for":"0.55 s","drive":"right_arm.roll","to":"30 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"3.6 s","for":"0.55 s","drive":"right_arm.roll","to":"2 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"4.2 s","for":"0.55 s","drive":"right_arm.roll","to":"16 deg","hold":"999 s","most":"6000 N·m"},
-{"t":"0.4 s","for":"0.8 s","drive":"right_arm.hand.index.curl","to":"0 deg","hold":"999 s","most":"300 N·m"},
-{"t":"5 s","for":"0.6 s","drive":"right_arm.hand.index.curl","to":"60 deg","hold":"999 s","most":"300 N·m"},
-{"t":"6.2 s","for":"0.6 s","drive":"right_arm.hand.index.curl","to":"5 deg","hold":"999 s","most":"300 N·m"},
-{"t":"0.5 s","for":"0.8 s","drive":"right_arm.hand.long.curl","to":"0 deg","hold":"999 s","most":"300 N·m"},
-{"t":"5.18 s","for":"0.6 s","drive":"right_arm.hand.long.curl","to":"60 deg","hold":"999 s","most":"300 N·m"},
-{"t":"6.38 s","for":"0.6 s","drive":"right_arm.hand.long.curl","to":"5 deg","hold":"999 s","most":"300 N·m"},
-{"t":"0.6000000000000001 s","for":"0.8 s","drive":"right_arm.hand.ring.curl","to":"0 deg","hold":"999 s","most":"300 N·m"},
-{"t":"5.36 s","for":"0.6 s","drive":"right_arm.hand.ring.curl","to":"60 deg","hold":"999 s","most":"300 N·m"},
-{"t":"6.5600000000000005 s","for":"0.6 s","drive":"right_arm.hand.ring.curl","to":"5 deg","hold":"999 s","most":"300 N·m"},
-{"t":"0.7000000000000001 s","for":"0.8 s","drive":"right_arm.hand.little.curl","to":"0 deg","hold":"999 s","most":"300 N·m"},
-{"t":"5.54 s","for":"0.6 s","drive":"right_arm.hand.little.curl","to":"60 deg","hold":"999 s","most":"300 N·m"},
-{"t":"6.74 s","for":"0.6 s","drive":"right_arm.hand.little.curl","to":"5 deg","hold":"999 s","most":"300 N·m"},
-{"t":"1.5 s","actor":"sam","pose":"wave","look":"head"}]}]}
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.156",
+ "physics": 8,
+ "result": "simulated",
+ "place": "building_site",
+ "design": {
+  "fixed": true
+ },
+ "actors": {
+  "sam": {
+   "model": "worker",
+   "at": [
+    "-4600 mm",
+    "2200 mm",
+    0
+   ],
+   "facing": "-40 deg"
+  }
+ },
+ "camera": {
+  "from": [
+   "-28 deg",
+   "7 deg"
+  ],
+  "at": [
+   "-900 mm",
+   "-300 mm",
+   "2000 mm"
+  ],
+  "span": "9600 mm"
+ },
+ "scenes": [
+  {
+   "title": "Lift the reels",
+   "duration": "10 s",
+   "joints": {
+    "neck": {
+     "sound": "motor"
+    },
+    "waist": {
+     "sound": "motor"
+    },
+    "left_shoulder": {
+     "start": "-20 deg",
+     "sound": "motor"
+    },
+    "left_arm.elbow": {
+     "start": "-20 deg",
+     "sound": "motor"
+    },
+    "left_arm.roll": {
+     "start": "14 deg"
+    },
+    "left_arm.wrist": {
+     "start": "0 deg"
+    },
+    "left_arm.hand.index.curl": {
+     "start": "65 deg"
+    },
+    "left_arm.hand.long.curl": {
+     "start": "69 deg"
+    },
+    "left_arm.hand.ring.curl": {
+     "start": "61 deg"
+    },
+    "left_arm.hand.little.curl": {
+     "start": "45 deg"
+    },
+    "left_arm.hand.thumb.curl": {
+     "start": "0 deg"
+    },
+    "right_shoulder": {
+     "start": "20 deg",
+     "sound": "motor"
+    },
+    "right_arm.elbow": {
+     "start": "-20 deg",
+     "sound": "motor"
+    },
+    "right_arm.roll": {
+     "start": "14 deg"
+    },
+    "right_arm.wrist": {
+     "start": "0 deg"
+    },
+    "right_arm.hand.index.curl": {
+     "start": "65 deg"
+    },
+    "right_arm.hand.long.curl": {
+     "start": "69 deg"
+    },
+    "right_arm.hand.ring.curl": {
+     "start": "61 deg"
+    },
+    "right_arm.hand.little.curl": {
+     "start": "45 deg"
+    },
+    "right_arm.hand.thumb.curl": {
+     "start": "0 deg"
+    }
+   },
+   "expect": [
+    "reels on left_arm.hand.ring.middle or left_arm.hand.little.middle or left_arm.hand.long.middle or left_arm.hand.palm",
+    "travel of reels under 1 m"
+   ],
+   "inputs": [],
+   "props": {
+    "reels": {
+     "at": [
+      0,
+      "-750 mm",
+      "1576 mm"
+     ],
+     "mass": "70 kg",
+     "material": "Birch plywood",
+     "shapes": [
+      {
+       "cylinder": [
+        "100 mm",
+        "3700 mm"
+       ],
+       "turn": [
+        0,
+        "90 deg",
+        0
+       ],
+       "color": "#d9b27a",
+       "finish": "wood"
+      },
+      {
+       "cylinder": [
+        "820 mm",
+        "40 mm"
+       ],
+       "at": [
+        "-1770 mm",
+        0,
+        0
+       ],
+       "turn": [
+        0,
+        "90 deg",
+        0
+       ],
+       "color": "#c99a5b",
+       "finish": "wood"
+      },
+      {
+       "cylinder": [
+        "820 mm",
+        "40 mm"
+       ],
+       "at": [
+        "-1470 mm",
+        0,
+        0
+       ],
+       "turn": [
+        0,
+        "90 deg",
+        0
+       ],
+       "color": "#c99a5b",
+       "finish": "wood"
+      },
+      {
+       "cylinder": [
+        "560 mm",
+        "260 mm"
+       ],
+       "at": [
+        "-1620 mm",
+        0,
+        0
+       ],
+       "turn": [
+        0,
+        "90 deg",
+        0
+       ],
+       "color": "#3f5fd0"
+      },
+      {
+       "cylinder": [
+        "200 mm",
+        "60 mm"
+       ],
+       "at": [
+        "-1820 mm",
+        0,
+        0
+       ],
+       "turn": [
+        0,
+        "90 deg",
+        0
+       ],
+       "color": "#ff7a1a"
+      },
+      {
+       "cylinder": [
+        "820 mm",
+        "40 mm"
+       ],
+       "at": [
+        "1470 mm",
+        0,
+        0
+       ],
+       "turn": [
+        0,
+        "90 deg",
+        0
+       ],
+       "color": "#c99a5b",
+       "finish": "wood"
+      },
+      {
+       "cylinder": [
+        "820 mm",
+        "40 mm"
+       ],
+       "at": [
+        "1770 mm",
+        0,
+        0
+       ],
+       "turn": [
+        0,
+        "90 deg",
+        0
+       ],
+       "color": "#c99a5b",
+       "finish": "wood"
+      },
+      {
+       "cylinder": [
+        "560 mm",
+        "260 mm"
+       ],
+       "at": [
+        "1620 mm",
+        0,
+        0
+       ],
+       "turn": [
+        0,
+        "90 deg",
+        0
+       ],
+       "color": "#3f5fd0"
+      },
+      {
+       "cylinder": [
+        "200 mm",
+        "60 mm"
+       ],
+       "at": [
+        "1820 mm",
+        0,
+        0
+       ],
+       "turn": [
+        0,
+        "90 deg",
+        0
+       ],
+       "color": "#ff7a1a"
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "left_shoulder",
+     "to": "-20 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "left_arm.elbow",
+     "to": "-20 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "left_arm.roll",
+     "to": "14 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "left_arm.wrist",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "left_arm.hand.thumb.curl",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.4 s",
+     "drive": "left_arm.hand.index.curl",
+     "to": "70 deg",
+     "hold": "999 s",
+     "most": "70 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.4 s",
+     "drive": "left_arm.hand.long.curl",
+     "to": "74 deg",
+     "hold": "999 s",
+     "most": "70 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.4 s",
+     "drive": "left_arm.hand.ring.curl",
+     "to": "66 deg",
+     "hold": "999 s",
+     "most": "70 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.4 s",
+     "drive": "left_arm.hand.little.curl",
+     "to": "50 deg",
+     "hold": "999 s",
+     "most": "70 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "right_shoulder",
+     "to": "20 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "right_arm.elbow",
+     "to": "-20 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "right_arm.roll",
+     "to": "14 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "right_arm.wrist",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "right_arm.hand.thumb.curl",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.4 s",
+     "drive": "right_arm.hand.index.curl",
+     "to": "70 deg",
+     "hold": "999 s",
+     "most": "70 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.4 s",
+     "drive": "right_arm.hand.long.curl",
+     "to": "74 deg",
+     "hold": "999 s",
+     "most": "70 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.4 s",
+     "drive": "right_arm.hand.ring.curl",
+     "to": "66 deg",
+     "hold": "999 s",
+     "most": "70 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.4 s",
+     "drive": "right_arm.hand.little.curl",
+     "to": "50 deg",
+     "hold": "999 s",
+     "most": "70 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "waist",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "neck",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0.6 s",
+     "for": "2.6 s",
+     "drive": "left_shoulder",
+     "to": "-85 deg",
+     "hold": "999 s",
+     "most": "6000 N·m",
+     "button": "Lift the reels"
+    },
+    {
+     "t": "0.6 s",
+     "for": "2.6 s",
+     "drive": "left_arm.elbow",
+     "to": "-20 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0.6 s",
+     "for": "2.6 s",
+     "drive": "right_shoulder",
+     "to": "85 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0.6 s",
+     "for": "2.6 s",
+     "drive": "right_arm.elbow",
+     "to": "-20 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "3 s",
+     "for": "0.8 s",
+     "drive": "neck",
+     "to": "25 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "3.4 s",
+     "actor": "sam",
+     "pose": "cheer",
+     "look": "reels"
+    },
+    {
+     "t": "6.5 s",
+     "for": "2.6 s",
+     "drive": "left_shoulder",
+     "to": "-20 deg",
+     "hold": "999 s",
+     "most": "6000 N·m",
+     "button": "Lower them"
+    },
+    {
+     "t": "6.5 s",
+     "for": "2.6 s",
+     "drive": "left_arm.elbow",
+     "to": "-20 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "6.5 s",
+     "for": "2.6 s",
+     "drive": "right_shoulder",
+     "to": "20 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "6.5 s",
+     "for": "2.6 s",
+     "drive": "right_arm.elbow",
+     "to": "-20 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    }
+   ]
+  },
+  {
+   "title": "Say hello",
+   "duration": "8 s",
+   "expect": [],
+   "inputs": [],
+   "camera": {
+    "from": [
+     "-18 deg",
+     "6 deg"
+    ],
+    "at": [
+     "-900 mm",
+     "-300 mm",
+     "2300 mm"
+    ],
+    "span": "9600 mm"
+   },
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "left_shoulder",
+     "to": "-20 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "left_arm.elbow",
+     "to": "-38 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "left_arm.roll",
+     "to": "14 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "left_arm.wrist",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "left_arm.hand.thumb.curl",
+     "to": "16 deg",
+     "hold": "999 s",
+     "most": "70 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "right_arm.wrist",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0 s",
+     "for": "0.1 s",
+     "drive": "waist",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0.4 s",
+     "for": "1.4 s",
+     "drive": "right_shoulder",
+     "to": "85 deg",
+     "hold": "999 s",
+     "most": "6000 N·m",
+     "button": "Say hello"
+    },
+    {
+     "t": "0.4 s",
+     "for": "1.4 s",
+     "drive": "right_arm.elbow",
+     "to": "-90 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0.4 s",
+     "for": "1.2 s",
+     "drive": "neck",
+     "to": "-25 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "1.8 s",
+     "for": "0.55 s",
+     "drive": "right_arm.roll",
+     "to": "40 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "2.4 s",
+     "for": "0.55 s",
+     "drive": "right_arm.roll",
+     "to": "16 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "3 s",
+     "for": "0.55 s",
+     "drive": "right_arm.roll",
+     "to": "40 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "3.6 s",
+     "for": "0.55 s",
+     "drive": "right_arm.roll",
+     "to": "16 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "4.2 s",
+     "for": "0.55 s",
+     "drive": "right_arm.roll",
+     "to": "22 deg",
+     "hold": "999 s",
+     "most": "6000 N·m"
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.8 s",
+     "drive": "right_arm.hand.index.curl",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "5 s",
+     "for": "0.6 s",
+     "drive": "right_arm.hand.index.curl",
+     "to": "60 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "6.2 s",
+     "for": "0.6 s",
+     "drive": "right_arm.hand.index.curl",
+     "to": "5 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "0.5 s",
+     "for": "0.8 s",
+     "drive": "right_arm.hand.long.curl",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "5.18 s",
+     "for": "0.6 s",
+     "drive": "right_arm.hand.long.curl",
+     "to": "60 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "6.38 s",
+     "for": "0.6 s",
+     "drive": "right_arm.hand.long.curl",
+     "to": "5 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "0.6000000000000001 s",
+     "for": "0.8 s",
+     "drive": "right_arm.hand.ring.curl",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "5.36 s",
+     "for": "0.6 s",
+     "drive": "right_arm.hand.ring.curl",
+     "to": "60 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "6.5600000000000005 s",
+     "for": "0.6 s",
+     "drive": "right_arm.hand.ring.curl",
+     "to": "5 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "0.7000000000000001 s",
+     "for": "0.8 s",
+     "drive": "right_arm.hand.little.curl",
+     "to": "0 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "5.54 s",
+     "for": "0.6 s",
+     "drive": "right_arm.hand.little.curl",
+     "to": "60 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "6.74 s",
+     "for": "0.6 s",
+     "drive": "right_arm.hand.little.curl",
+     "to": "5 deg",
+     "hold": "999 s",
+     "most": "300 N·m"
+    },
+    {
+     "t": "1.5 s",
+     "actor": "sam",
+     "pose": "wave",
+     "look": "head"
+    }
+   ]
+  }
+ ]
+}

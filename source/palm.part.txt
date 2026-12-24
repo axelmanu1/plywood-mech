@@ -34,6 +34,6 @@ part "Palm" {
   frame finger_a = place(origin: [-6.3 inch, 0, -17.5 inch], z: [sin(4 deg), 0, cos(4 deg)], x: [cos(4 deg), 0, -sin(4 deg)])
   frame finger_b = place(origin: [-2.1 inch, 0, -17.7 inch], z: [sin(1 deg), 0, cos(1 deg)], x: [cos(1 deg), 0, -sin(1 deg)])
   frame finger_c = place(origin: [2.1 inch, 0, -17.6 inch], z: [-sin(1 deg), 0, cos(1 deg)], x: [cos(1 deg), 0, sin(1 deg)])
-  frame finger_d = place(origin: [6.3 inch, 0, -17.2 inch], z: [-sin(4 deg), 0, cos(4 deg)], x: [cos(4 deg), 0, sin(4 deg)])
+  frame finger_d = place(origin: [6.3 inch, 0, -17.35 inch], z: [-sin(4 deg), 0, cos(4 deg)], x: [cos(4 deg), 0, sin(4 deg)])
   frame thumb = place(origin: [-11.5 inch, 0, -9.5 inch], z: [sin(40 deg), 0, cos(40 deg)], x: [cos(40 deg), 0, -sin(40 deg)])
 }

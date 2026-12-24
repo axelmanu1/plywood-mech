@@ -4,33 +4,34 @@ part "Foot" {
   color "#c9a06c"
   made by cnc_router then glue then coat
   or made by laser
-  param t = 1.5 inch in 1..1.5 inch "Layer thickness"
+  param t = 1.25 inch in 1..1.5 inch "Plate thickness"
   // The sole is a stack of layers, each a step smaller.
-  sketch sole_plan on xy(-8 inch) { sole = polygon([[-6.5 inch, -22 inch], [6.5 inch, -22 inch], [9 inch, -16 inch], [8 inch, 9 inch], [5 inch, 14 inch], [-5 inch, 14 inch], [-8 inch, 9 inch], [-9 inch, -16 inch]], corner: 1 inch) }
-  sole = extrude(sole_plan, t)
-  sketch step_plan on xy(t - 8 inch) { step = offset(polygon([[-6.5 inch, -22 inch], [6.5 inch, -22 inch], [9 inch, -16 inch], [8 inch, 9 inch], [5 inch, 14 inch], [-5 inch, 14 inch], [-8 inch, 9 inch], [-9 inch, -16 inch]], corner: 1 inch), -1.6 inch) }
+  sketch sole_plan on xy(-9 inch) { sole = polygon([[-5 inch, -18.5 inch], [5 inch, -18.5 inch], [6.8 inch, -14 inch], [6 inch, 7.5 inch], [4 inch, 11 inch], [-4 inch, 11 inch], [-6 inch, 7.5 inch], [-6.8 inch, -14 inch]], corner: 1 inch) }
+  sole = extrude(sole_plan, 1.5 inch)
+  sketch step_plan on xy(-7.5 inch) { step = offset(polygon([[-5 inch, -18.5 inch], [5 inch, -18.5 inch], [6.8 inch, -14 inch], [6 inch, 7.5 inch], [4 inch, 11 inch], [-4 inch, 11 inch], [-6 inch, 7.5 inch], [-6.8 inch, -14 inch]], corner: 1 inch), -1.2 inch) }
   step = extrude(step_plan, 1.25 inch)
-  // Two uprights hold the ankle pin.
-  sketch upright_plan on yz(2 inch) { upright = circle(d: 8 inch) + polygon([[-4 inch, 0], [-8 inch, -6 inch], [9 inch, -6 inch], [4 inch, 0]]) }
-  upright = extrude(upright_plan, t)
-  other_upright = mirror(upright, across: yz)
+  // Uprights in front and behind hold the pin that tilts the foot sideways.
+  sketch front_plan on xz(4.4 inch) { upright = circle(r: 2.2 inch, center: [0, -4.2 inch]) + polygon([[-2.2 inch, -4.2 inch], [-4.4 inch, -7 inch], [4.4 inch, -7 inch], [2.2 inch, -4.2 inch]]) }
+  front_upright = extrude(front_plan, 1.2 inch)
+  sketch back_plan on xz(-5.6 inch) { upright = circle(r: 2.2 inch, center: [0, -4.2 inch]) + polygon([[-2.2 inch, -4.2 inch], [-4.4 inch, -7 inch], [4.4 inch, -7 inch], [2.2 inch, -4.2 inch]]) }
+  back_upright = extrude(back_plan, 1.2 inch)
+  roll_hole = hole(place(origin: [0, 60 inch, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [0, 4.2 inch], d: 2.06 inch)
   // Wedge ribs run out over the toes.
-  sketch rib_plan on yz(5.4 inch) { rib = polygon([[-10 inch, -6 inch], [-10 inch, -1.4 inch], [-12.5 inch, -1.4 inch], [-19 inch, -4 inch], [-19 inch, -6 inch]], corner: 0.3 inch) }
-  rib = extrude(rib_plan, 1.25 inch)
+  sketch rib_plan on yz(2.9 inch) { rib = polygon([[-8 inch, -7 inch], [-8 inch, -3 inch], [-10 inch, -3 inch], [-16.2 inch, -5 inch], [-16.2 inch, -7 inch]], corner: 0.3 inch) }
+  rib = extrude(rib_plan, t)
   other_rib = mirror(rib, across: yz)
-  sketch middle_rib_plan on yz { rib = polygon([[-9 inch, -6 inch], [-9 inch, -1.4 inch], [-12.5 inch, -1.4 inch], [-19.4 inch, -4 inch], [-19.4 inch, -6 inch]], corner: 0.3 inch) }
-  middle_rib = extrude(middle_rib_plan, 1.25 inch, both: true)
-  sketch tie_plan on yz { tie = rect(1.25 inch, 2.6 inch, center: [-11.6 inch, -3.4 inch]) }
-  tie = extrude(tie_plan, 14.4 inch, both: true)
-  ankle_hole = hole(place(origin: [60 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [0, 0], d: 3.06 inch)
+  sketch middle_plan on yz { rib = polygon([[-8 inch, -7 inch], [-8 inch, -3 inch], [-10 inch, -3 inch], [-16.2 inch, -5 inch], [-16.2 inch, -7 inch]], corner: 0.3 inch) }
+  middle_rib = extrude(middle_plan, t, both: true)
+  sketch tie_plan on yz { tie = rect(1.25 inch, 2.4 inch, center: [-9.6 inch, -5 inch]) }
+  tie = extrude(tie_plan, 9.6 inch, both: true)
   color sole.sides "#4b3323"
   color step.sides "#4b3323"
-  color upright.sides "#4b3323"
-  color other_upright.upright.sides "#4b3323"
+  color front_upright.sides "#4b3323"
+  color back_upright.sides "#4b3323"
   color rib.sides "#4b3323"
-  color other_rib.rib.sides "#4b3323"
   color middle_rib.sides "#4b3323"
+  color other_rib.rib.sides "#4b3323"
   color tie.start + tie.end "#4b3323"
-  frame ankle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame roll = place(origin: [0, 0, -4.2 inch], z: [0, -1, 0], x: [0, 0, 1])
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

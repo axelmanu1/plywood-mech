@@ -5,19 +5,19 @@ part "Upper arm" {
   made by cnc_router then glue then coat
   or made by laser
   param t = 1.25 inch in 1..1.25 inch "Plate thickness"
-  sketch side_plan on yz(5.75 inch - t) { plate = circle(d: 11 inch, center: [0, -27 inch]) + polygon([[-4.7 inch, -6 inch], [-5.6 inch, -14 inch], [-5 inch, -27 inch], [5 inch, -27 inch], [6 inch, -15 inch], [4.7 inch, -6 inch]], corner: 0.6 inch) }
+  sketch side_plan on yz(5 inch - t) { plate = circle(d: 9.6 inch, center: [0, -27 inch]) + polygon([[-4.7 inch, -6 inch], [-5 inch, -14 inch], [-4.4 inch, -27 inch], [4.4 inch, -27 inch], [5.2 inch, -15 inch], [4.7 inch, -6 inch]], corner: 0.6 inch) }
   side_plate = extrude(side_plan, t)
-  sketch layer_plan on yz(5.75 inch) { layer = polygon([[-3.6 inch, -7.5 inch], [-4.4 inch, -14 inch], [-3 inch, -20 inch], [3 inch, -20 inch], [4.8 inch, -15 inch], [3.6 inch, -7.5 inch]], corner: 0.5 inch) }
+  sketch layer_plan on yz(5 inch) { layer = polygon([[-3.6 inch, -7.5 inch], [-4.4 inch, -14 inch], [-3 inch, -20 inch], [3 inch, -20 inch], [4.8 inch, -15 inch], [3.6 inch, -7.5 inch]], corner: 0.5 inch) }
   layer = extrude(layer_plan, 0.75 inch)
   other_side = mirror(side_plate + layer, across: yz)
   // The shoulder cheeks cross the side plates and carry the roll pin.
-  sketch cheek_plan on xz(3 inch) { cheek = circle(d: 10 inch) + polygon([[-5 inch, 0], [-5 inch, -11 inch], [5 inch, -11 inch], [5 inch, 0]]) + rect(14 inch, 2.4 inch, center: [0, -9 inch]) }
+  sketch cheek_plan on xz(3 inch) { cheek = circle(d: 10 inch) + polygon([[-5 inch, 0], [-5 inch, -11 inch], [5 inch, -11 inch], [5 inch, 0]]) + rect(12.2 inch, 2.4 inch, center: [0, -9 inch]) }
   cheek = extrude(cheek_plan, 1.25 inch)
   back_cheek = mirror(cheek, across: xz)
   sketch panel_plan on yz { panels = rect(1 inch, 9 inch, center: [-3 inch, -16 inch]) + rect(1 inch, 9 inch, center: [3 inch, -16 inch]) }
-  panels = extrude(panel_plan, 10 inch, both: true)
+  panels = extrude(panel_plan, 8.6 inch, both: true)
   sketch tenon_plan on yz { tenons = rect(1 inch, 2.4 inch, center: [-3 inch, -16 inch]) + rect(1 inch, 2.4 inch, center: [3 inch, -16 inch]) }
-  tenons = extrude(tenon_plan, 14 inch, both: true)
+  tenons = extrude(tenon_plan, 12.2 inch, both: true)
   sketch window_plan on yz { window = slot(from: [0, -11 inch], to: [0, -18 inch], width: 3 inch) }
   window = cut(window_plan)
   roll_hole = hole(place(origin: [0, 30 inch, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [0, 0], d: 3.06 inch)

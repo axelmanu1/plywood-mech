@@ -1,1 +1,1 @@
-{"views": [{"name": "Cockpit cutaway", "look": "right", "section": {"axis": "x", "at": 0.5}}, {"name": "Every plate", "explode": 0.5}, {"name": "Front", "look": "front"}]}
+{"views":[{"name":"Chest and spine","look":"front"},{"name":"Exploded","explode":0.5},{"name":"Inside the chest","look":"right","section":{"axis":"x","at":0.5}}]}

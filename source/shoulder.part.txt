@@ -4,33 +4,33 @@ part "Shoulder yoke" {
   color "#c9a06c"
   made by cnc_router then glue then coat
   or made by laser
-  param t = 1.25 inch in 1..1.25 inch "Rib thickness"
-  sketch disc_plan on yz(-10.5 inch) { disc = circle(d: 18 inch) }
+  param t = 1.25 inch in 1..1.5 inch "Plate thickness"
+  sketch disc_plan on yz(-8.5 inch) { disc = circle(d: 13 inch) }
   disc = extrude(disc_plan, 1.5 inch)
   // Twin arms straddle the top of the upper arm.
-  sketch arm_plan on xz(4.35 inch) { arm = slot(from: [-5 inch, 0], to: [0, 0], width: 10 inch) + rect(4.5 inch, 10 inch, center: [-8 inch, 0]) }
+  sketch arm_plan on xz(4.35 inch) { arm = slot(from: [-3.5 inch, 0], to: [0, 0], width: 8 inch) + rect(5 inch, 8 inch, center: [-5 inch, 0]) }
   arm = extrude(arm_plan, 1.25 inch)
   back_arm = mirror(arm, across: xz)
   // Arched ribs make an open shoulder shell.
-  let arch = formula(w, is: (circle(r: 13 inch) - circle(r: 9.4 inch)) & polygon([[-10.5 inch, 4 inch], [-5 inch, 4 inch], [0, 5 inch], [14 inch, 5 inch], [14 inch, 14 inch], [-10.5 inch, 14 inch]]))
-  sketch rib_plan on xz(6.6 inch) { rib = arch(1) }
+  let arch = formula(w, is: (circle(r: 10.4 inch) - circle(r: 7.8 inch)) & polygon([[-8.5 inch, 3.2 inch], [12 inch, 3.2 inch], [12 inch, 12 inch], [-8.5 inch, 12 inch]]))
+  sketch rib_plan on xz(5.7 inch) { rib = arch(1) }
   rib = extrude(rib_plan, t)
   back_rib = mirror(rib, across: xz)
   sketch middle_plan on xz { rib = arch(1) }
   middle_rib = extrude(middle_plan, t, both: true)
   // Stringers lock the ribs together.
-  sketch stringer_plan on xz { stringers = rect(5 inch, 1.25 inch, center: [-3.5 inch, 10.9 inch]) + rect(1.25 inch, 3 inch, center: [9 inch, 7 inch]) + rect(5 inch, 1.25 inch, center: [3.5 inch, 10.9 inch]) }
-  stringers = extrude(stringer_plan, 17.5 inch, both: true)
+  sketch stringer_plan on xz { stringers = rect(4 inch, 1.1 inch, center: [-3 inch, 8.4 inch]) + rect(4 inch, 1.1 inch, center: [3 inch, 8.4 inch]) + rect(1.1 inch, 2.4 inch, center: [7.7 inch, 5 inch]) }
+  stringers = extrude(stringer_plan, 14.6 inch, both: true)
   roll_hole = hole(place(origin: [0, 30 inch, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [0, 0], d: 3.06 inch)
-  pitch_hole = hole(disc.right, at: [0, 0], d: 4.06 inch, depth: 1.5 inch)
+  pitch_hole = hole(disc.right, at: [0, 0], d: 3.06 inch, depth: 1.5 inch)
   color disc.sides "#4b3323"
   color arm.sides "#4b3323"
-  color back_arm.arm.sides "#4b3323"
   color rib.sides "#4b3323"
-  color back_rib.rib.sides "#4b3323"
   color middle_rib.sides "#4b3323"
+  color back_arm.arm.sides "#4b3323"
+  color back_rib.rib.sides "#4b3323"
   color stringers.start + stringers.end "#4b3323"
-  frame pitch = place(origin: [-10.5 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pitch = place(origin: [-8.5 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame roll = place(origin: [0, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
