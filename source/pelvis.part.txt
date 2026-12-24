@@ -16,11 +16,15 @@ part "Pelvis" {
   sketch web_plan on yz(3 inch) { web = rect(11.4 inch, 5 inch, center: [0, 6.6 inch]) }
   web = extrude(web_plan, t)
   other_web = mirror(web, across: yz)
+  drive_hole = hole(deck.top, at: [8.4 inch, 0], d: 0.9 inch, depth: t)
+  spine_hole = hole(deck.top, at: [0, 0], d: 2.06 inch, depth: t)
   hip_holes = hole(place(origin: [0, 60 inch, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [[-9 inch, 0], [9 inch, 0]], d: 2.56 inch)
   color front_plate.sides "#4b3323"
   color back_plate.sides "#4b3323"
   color deck.sides "#4b3323"
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame waist_drive = place(origin: [8.4 inch, 0, 9.55 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame waist_motor = place(origin: [8.4 inch, 0, 9.5 inch - t], z: [0, 0, -1], x: [1, 0, 0])
   frame waist = place(origin: [0, 0, 9.5 inch], z: [0, 0, 1], x: [1, 0, 0])
   frame hip_left = place(origin: [9 inch, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
   frame hip_right = place(origin: [-9 inch, 0, 0], z: [0, -1, 0], x: [0, 0, 1])

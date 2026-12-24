@@ -10,9 +10,17 @@ part "Ankle block" {
   body = extrude(side_plan, 4.6 inch, both: true)
   sketch front_plan on xz { front = circle(r: 1.9 inch, center: [0, -4.2 inch]) + polygon([[-1.9 inch, -4.2 inch], [-2.4 inch, -3 inch], [-2.4 inch, 4 inch], [2.4 inch, 4 inch], [2.4 inch, -3 inch], [1.9 inch, -4.2 inch]]) }
   trim = cut(front_plan, outside: true)
+  // Twin lugs at the heel take the push of the ankle ram.
+  sketch lug_plan on yz(0.85 inch) { lug = slot(from: [1.5 inch, 0], to: [5.6 inch, 0], width: 1.9 inch) }
+  lug = extrude(lug_plan, 0.75 inch)
+  other_lug = mirror(lug, across: yz)
+  ram_hole = hole(place(origin: [60 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [5.6 inch, 0], d: 0.96 inch)
   roll_hole = hole(place(origin: [0, 60 inch, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [0, 4.2 inch], d: 2.06 inch)
   pitch_hole = hole(place(origin: [60 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [0, 0], d: 3.06 inch)
   color body.sides "#4b3323"
+  color lug.sides "#4b3323"
+  color other_lug.lug.sides "#4b3323"
+  frame ram = place(origin: [0, 5.6 inch, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame pitch = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame roll = place(origin: [0, 0, -4.2 inch], z: [0, -1, 0], x: [0, 0, 1])
 }

@@ -21,6 +21,11 @@ part "Palm" {
   short_rail = extrude(short_rail_plan, 0.9 inch)
   sketch slot_plan on xz { slots = repeat(rect(0.6 inch, 2 inch, center: [0, -13.6 inch]), at: [[-4.2 inch, 0], [0, 0], [4.2 inch, 0]]) }
   slots = cut(slot_plan)
+  // Room for the wrist pin and its collar.
+  sketch pin_plan on xy(0.1 inch) { bore = circle(d: 1.26 inch) }
+  pin_hole = cut(pin_plan, depth: 1.5 inch)
+  sketch pocket_plan on xz { pocket = rect(2.4 inch, 0.6 inch, center: [0, -1.55 inch]) }
+  pin_pocket = cut(pocket_plan)
   sketch strap_plan on xz(0.6 inch) { straps = repeat(rect(1.3 inch, 3 inch, center: [0, -11 inch]), at: [[-6.2 inch, 0], [-2.1 inch, 0], [2.1 inch, 0], [6.2 inch, 0]]) }
   straps = extrude(strap_plan, 0.15 inch)
   color plate.sides "#4b3323"

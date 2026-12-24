@@ -9,5 +9,13 @@ part "Head crest" {
   sketch plan on yz { fin = polygon([[-9 inch, 0.8 inch], [-6 inch, 3.6 inch], [2 inch, 4.6 inch], [9 inch, 1.6 inch], [10.6 inch, -3 inch], [8 inch, -2.4 inch], [6 inch, 0.4 inch], [1 inch, 1.12 inch], [-6 inch, 0.6 inch]], corner: 0.25 inch) }
   fin = extrude(plan, width, both: true)
   soft = fillet(edges(fin.start + fin.end, fin.sides), 0.12 inch)
+  // Two feet sit flat on the head and are bolted through.
+  sketch foot_plan on yz { feet = polygon([[-4 inch, 0.075 inch], [-2 inch, 0.306 inch], [-2 inch, 1.5 inch], [-4 inch, 1.5 inch]]) + polygon([[3 inch, -0.31 inch], [5 inch, -1.21 inch], [5 inch, 1.3 inch], [3 inch, 1.3 inch]]) }
+  feet = extrude(foot_plan, 1.4 inch, both: true)
+  sketch bolt_plan on yz(0.9 inch) { bolts = repeat(ngon(6, across: 0.7 inch), at: [[-3 inch, 1.7 inch], [4 inch, 1.8 inch]]) }
+  bolts = extrude(bolt_plan, 0.35 inch)
+  other_bolts = mirror(bolts, across: yz)
+  color bolts "#2a2623"
+  color other_bolts "#2a2623"
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

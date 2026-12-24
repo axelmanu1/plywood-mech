@@ -1,0 +1,14 @@
+partdown 3
+part "Ring gear" {
+  material "1018 steel"
+  color "#9aa0a6"
+  made by turn then machine then coat
+  or made by machine
+  param teeth: count = 44 in 20..80 "Teeth"
+  param m = 0.3 inch in 0.1..0.6 inch "Module"
+  param bore = 11.1 inch in 2..20 inch "Bore"
+  param h = 0.9 inch in 0.3..2 inch "Thickness"
+  sketch plan on xy { ring = gear(teeth, module: m, backlash: 0.02 inch) - circle(d: bore) }
+  ring = extrude(plan, h)
+  frame top_seat = place(origin: [0, 0, h], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,29 @@
+partdown 3
+part "Battery and controller" {
+  material "ABS"
+  color "#2a2623"
+  made by print(walls: 4, infill: 25)
+  or made by injection_mold
+  param width = 12.6 inch in 9..14 inch "Width"
+  // One slim case holds the battery below and the motor controller above.
+  sketch case_plan on xz { case = rect(width, 13.4 inch, corner: 1 inch) }
+  case = extrude(case_plan, 2 inch)
+  // Cooling fins for the controller.
+  sketch fin_plan on xz(2 inch) { fins = repeat(rect(0.45 inch, 4 inch), at: row(from: [-4.8 inch, 4 inch], to: [4.8 inch, 4 inch], count: 9)) }
+  fins = extrude(fin_plan, 0.8 inch)
+  // The battery slides out by its handle.
+  sketch battery_plan on xz(2 inch) { battery = rect(width - 1.8 inch, 5.6 inch, center: [0, -3.4 inch], corner: 0.7 inch) }
+  battery = extrude(battery_plan, 0.6 inch)
+  sketch handle_plan on xz(2.6 inch) { handle = rect(5.4 inch, 1.9 inch, center: [0, -3.8 inch], corner: 0.6 inch) - rect(3.8 inch, 0.8 inch, center: [0, -3.8 inch], corner: 0.3 inch) }
+  handle = extrude(handle_plan, 0.6 inch)
+  sketch lamp_plan on xz(2.6 inch) { lamps = repeat(circle(d: 0.45 inch), at: row(from: [-1.8 inch, -1.6 inch], to: [1.8 inch, -1.6 inch], count: 4)) }
+  lamps = extrude(lamp_plan, 0.12 inch)
+  sketch plug_plan on xz(2 inch) { plugs = repeat(circle(d: 1.1 inch), at: [[-4.6 inch, 0.7 inch], [4.6 inch, 0.7 inch]]) }
+  plugs = extrude(plug_plan, 0.8 inch)
+  color fins "#9aa0a6"
+  color battery "#ff7a1a"
+  color handle "#2a2623"
+  color lamps "#efe6d6"
+  color plugs "#5f78cf"
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

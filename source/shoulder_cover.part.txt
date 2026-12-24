@@ -5,10 +5,14 @@ part "Shoulder cover" {
   made by print(walls: 4, infill: 25)
   or made by print(process: "SLS"), material "PA12"
   param width = 9.4 inch in 8..17 inch "Width"
-  sketch plan on xz { cover = (circle(r: 11.2 inch) - circle(r: 10.42 inch)) & polygon([[0, 2 inch], [16 inch, 6 inch], [16 inch, 20 inch], [-6.6 inch, 20 inch], [-6.6 inch, 6 inch]]) }
+  sketch plan on xz { cover = (circle(r: 11.2 inch) - circle(r: 10.4 inch)) & polygon([[0, 2 inch], [16 inch, 6 inch], [16 inch, 20 inch], [-6.6 inch, 20 inch], [-6.6 inch, 6 inch]]) }
   cover = extrude(plan, width, both: true)
   // Slots show the ribs below.
   sketch slot_plan on xy { slots = slot(from: [-5 inch, -2.3 inch], to: [6 inch, -2.3 inch], width: 1.4 inch) + slot(from: [-5 inch, 2.3 inch], to: [6 inch, 2.3 inch], width: 1.4 inch) }
   slots = cut(slot_plan)
+  // Bolts hold it to the ribs below.
+  sketch bolt_plan on xy(10.9 inch) { bolts = repeat(ngon(6, across: 0.8 inch), at: [[0, 0], [0, 4 inch], [0, -4 inch]]) }
+  bolts = extrude(bolt_plan, 0.6 inch)
+  color bolts "#2a2623"
   frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

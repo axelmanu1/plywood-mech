@@ -17,15 +17,15 @@
   },
   {
    "title": "Check balance",
-   "about": "Can it stand on one foot?"
+   "about": "Does the stand stay down with a load?"
+  },
+  {
+   "title": "Test mount",
+   "about": "Can the ball mount take a hard pull?"
   },
   {
    "title": "Simulate grip",
    "about": "Can the fingers hold a crate?"
-  },
-  {
-   "title": "Test ankle",
-   "about": "Does the pin hold on one foot?"
   },
   {
    "title": "Build it",

@@ -1,0 +1,10 @@
+partdown 3
+assembly "Display stand" {
+  param drop = 88 inch in 40..100 inch "Ball height above the floor"
+  use socket = part("stand_socket.part")
+  use post = part("stand_post.part", drop: drop)
+  use bolts = part("pin.part", copies: 2, d: 0.6 inch, length: 2.65 inch, cap: 0.25 inch)
+  joint post_fix = fixed(socket.center, post.top_center, same_way: true)
+  joint bolt_a = fixed(socket.pin_a, bolts[0].middle, same_way: true)
+  joint bolt_b = fixed(socket.pin_b, bolts[1].middle, same_way: true)
+}

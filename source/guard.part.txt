@@ -7,6 +7,7 @@ part "Limb guard" {
   param half = 5.9 inch in 4..10 inch "Half width"
   param front = 6.2 inch in 4..12 inch "Reach in front"
   param height = 9 inch in 6..20 inch "Height"
+  param plate = 4.65 inch in 3..8 inch "Limb plate to the middle"
   // It wraps the front of the limb, with two windows onto the white straps.
   sketch plan on xy { band = stroke([[-half, 1.5 inch], [-half, 2.2 inch - front], [2.2 inch - half, -front], [half - 2.2 inch, -front], [half, 2.2 inch - front], [half, 1.5 inch]], width: 0.8 inch) }
   band = extrude(plan, height)
@@ -14,5 +15,13 @@ part "Limb guard" {
   windows = cut(window_plan)
   sketch flank_plan on yz { flank = polygon([[2.4 inch - front, height + 1 inch], [3 inch, height + 1 inch], [3 inch, height * 0.45], [-0.5 inch, height * 0.72]]) + polygon([[2.4 inch - front, -1 inch], [3 inch, -1 inch], [3 inch, height * 0.3], [-0.5 inch, height * 0.12]]) }
   flanks = cut(flank_plan)
+  // Posts bolt it to the limb's side plates.
+  sketch post_plan on yz(plate) { post = circle(d: 1.1 inch, center: [-2.6 inch, height * 0.45]) }
+  post = extrude(post_plan, half - plate)
+  sketch head_plan on yz(half + 0.35 inch) { bolt = repeat(ngon(6, across: 0.9 inch), at: [[-2.6 inch, height * 0.45]]) }
+  bolt = extrude(head_plan, 0.35 inch)
+  other_side = mirror(post + bolt, across: yz)
+  color bolt "#2a2623"
+  color other_side.bolt "#2a2623"
   frame seat = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
 }

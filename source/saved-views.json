@@ -1,1 +1,1 @@
-{"views":[{"name":"Chest and spine","look":"front"},{"name":"Exploded","explode":0.5},{"name":"Inside the chest","look":"right","section":{"axis":"x","at":0.5}}]}
+{"views":[{"name":"Drives and stand","look":"back"},{"name":"See-through","ghost":true},{"name":"Inside the chest","look":"right","section":{"axis":"x","at":0.5}}]}

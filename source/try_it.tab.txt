@@ -99,6 +99,18 @@
     },
     "right_arm.hand.thumb.curl": {
      "start": "0 deg"
+    },
+    "left_arm.elbow_ram_tilt": {
+     "start": "-1.785170 deg"
+    },
+    "left_arm.elbow_stroke": {
+     "start": "457.69906 mm"
+    },
+    "right_arm.elbow_ram_tilt": {
+     "start": "-1.785170 deg"
+    },
+    "right_arm.elbow_stroke": {
+     "start": "457.69906 mm"
     }
    },
    "expect": [
@@ -111,7 +123,7 @@
      "at": [
       0,
       "-750 mm",
-      "1576 mm"
+      "1614 mm"
      ],
      "mass": "70 kg",
      "material": "Birch plywood",
@@ -569,7 +581,7 @@
      "t": "0 s",
      "for": "0.1 s",
      "drive": "left_arm.hand.thumb.curl",
-     "to": "16 deg",
+     "to": "10 deg",
      "hold": "999 s",
      "most": "70 N·m"
     },

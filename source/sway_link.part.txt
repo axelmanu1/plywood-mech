@@ -1,0 +1,12 @@
+partdown 3
+part "Hip link" {
+  material "1018 steel"
+  color "#9aa0a6"
+  made by laser then coat
+  or made by machine
+  param span = 18 inch in 10..30 inch "Pin to pin"
+  // why: it ties the legs together, so they lean as a pair and can't swing into each other. The stop pin in its slot ends the lean at about 11 degrees.
+  sketch plan on xz(-0.425 inch) { bar = slot(from: [-span / 2, 0], to: [span / 2, 0], width: 1.7 inch) + polygon([[-3.4 inch, 0], [3.4 inch, 0], [1.9 inch, 4.4 inch], [1.9 inch, 7 inch], [-1.9 inch, 7 inch], [-1.9 inch, 4.4 inch]], corner: 0.4 inch) - circle(d: 0.96 inch, center: [-span / 2, 0]) - circle(d: 0.96 inch, center: [span / 2, 0]) - slot(from: [-0.67 inch, 5.6 inch], to: [0.67 inch, 5.6 inch], width: 1 inch) }
+  bar = extrude(plan, 0.85 inch)
+  frame left = place(origin: [span / 2, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
+}

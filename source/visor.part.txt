@@ -11,6 +11,9 @@ part "Visor" {
   // A dark recessed slit reads as the eyes.
   sketch slit_plan on body.top { slit = rect(width - 3 inch, 1.7 inch, corner: 0.8 inch) }
   slit = cut(slit_plan, depth: 1 inch)
+  sketch bolt_plan on xy(3.5 inch) { bolts = repeat(ngon(6, across: 0.6 inch), at: [[-5.2 inch, 0], [5.2 inch, 0]]) }
+  bolts = extrude(bolt_plan, 0.35 inch)
+  color bolts "#2a2623"
   color slit "#1c1a19"
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -5,7 +5,7 @@ part "Thigh" {
   made by cnc_router then glue then coat
   or made by laser
   param t = 1.5 inch in 1..1.5 inch "Plate thickness"
-  sketch side_plan on yz(5.5 inch - t) { plate = circle(d: 11 inch) + circle(d: 10.5 inch, center: [0, -28 inch]) + polygon([[-5.4 inch, 0], [-7 inch, -8 inch], [-6.6 inch, -19 inch], [-5 inch, -28 inch], [4.8 inch, -28 inch], [5.2 inch, -16 inch], [5.4 inch, 0]], corner: 0.8 inch) }
+  sketch side_plan on yz(5.5 inch - t) { plate = circle(d: 11 inch) + circle(d: 10.5 inch, center: [0, -28 inch]) + polygon([[-5.4 inch, 0], [-7 inch, -8 inch], [-6.6 inch, -19 inch], [-5 inch, -28 inch], [4.8 inch, -28 inch], [5.2 inch, -16 inch], [5.4 inch, 0]], corner: 0.8 inch) + slot(from: [3 inch, -6 inch], to: [6.8 inch, -6 inch], width: 2.8 inch) }
   side_plate = extrude(side_plan, t)
   sketch layer_plan on yz(5.5 inch) { layer = polygon([[-4.6 inch, -8.5 inch], [-5.6 inch, -11 inch], [-5.2 inch, -19 inch], [-3.6 inch, -20.8 inch], [2.8 inch, -20.8 inch], [3.8 inch, -16 inch], [4 inch, -8.5 inch]], corner: 0.6 inch) }
   layer = extrude(layer_plan, 0.75 inch)
@@ -18,6 +18,11 @@ part "Thigh" {
   sketch window_plan on yz { window = polygon([[-2.6 inch, -9.5 inch], [1.4 inch, -9.5 inch], [1.4 inch, -18 inch], [-2.6 inch, -19.4 inch]], corner: 1 inch) }
   window = cut(window_plan)
   joint_holes = hole(place(origin: [60 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [[0, 0], [0, -28 inch]], d: 3.06 inch)
+  // An ear at the back holds the top of the knee ram.
+  ram_hole = hole(place(origin: [60 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [6.8 inch, -6 inch], d: 1.16 inch)
+  sketch bolt_plan on yz(6.2 inch) { bolts = repeat(ngon(6, across: 0.8 inch), at: [[-4.2 inch, -9.7 inch], [-3.6 inch, -19.5 inch], [2.6 inch, -19.5 inch], [3 inch, -9.7 inch]]) }
+  bolts = extrude(bolt_plan, 0.3 inch)
+  other_bolts = mirror(bolts, across: yz)
   sketch strap_plan on xz(4.82 inch) { straps = repeat(rect(1.6 inch, 10.6 inch, center: [0, -14.5 inch]), at: [[-2.3 inch, 0], [0, 0], [2.3 inch, 0]]) }
   straps = extrude(strap_plan, 0.25 inch)
   sketch leg_plan on xz(4.7 inch) { posts = rect(1 inch, 1.4 inch, center: [-3.8 inch, -14.5 inch]) + rect(1 inch, 1.4 inch, center: [3.8 inch, -14.5 inch]) }
@@ -33,6 +38,9 @@ part "Thigh" {
   color window.walls "#4b3323"
   color loop.sides "#4b3323"
   color straps "#efe6d6"
+  color bolts "#2a2623"
+  color other_bolts "#2a2623"
+  frame ram = place(origin: [0, 6.8 inch, -6 inch], z: [1, 0, 0], x: [0, 1, 0])
   frame prox = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   frame dist = place(origin: [0, 0, -28 inch], z: [1, 0, 0], x: [0, 1, 0])
 }

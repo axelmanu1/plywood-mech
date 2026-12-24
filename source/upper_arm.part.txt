@@ -5,7 +5,7 @@ part "Upper arm" {
   made by cnc_router then glue then coat
   or made by laser
   param t = 1.25 inch in 1..1.25 inch "Plate thickness"
-  sketch side_plan on yz(5 inch - t) { plate = circle(d: 9.6 inch, center: [0, -27 inch]) + polygon([[-4.7 inch, -6 inch], [-5 inch, -14 inch], [-4.4 inch, -27 inch], [4.4 inch, -27 inch], [5.2 inch, -15 inch], [4.7 inch, -6 inch]], corner: 0.6 inch) }
+  sketch side_plan on yz(5 inch - t) { plate = circle(d: 9.6 inch, center: [0, -27 inch]) + polygon([[-4.7 inch, -6 inch], [-5 inch, -14 inch], [-4.4 inch, -27 inch], [4.4 inch, -27 inch], [5.2 inch, -15 inch], [4.7 inch, -6 inch]], corner: 0.6 inch) + slot(from: [3 inch, -8 inch], to: [7.2 inch, -8 inch], width: 2.4 inch) }
   side_plate = extrude(side_plan, t)
   sketch layer_plan on yz(5 inch) { layer = polygon([[-3.6 inch, -7.5 inch], [-4.4 inch, -14 inch], [-3 inch, -20 inch], [3 inch, -20 inch], [4.8 inch, -15 inch], [3.6 inch, -7.5 inch]], corner: 0.5 inch) }
   layer = extrude(layer_plan, 0.75 inch)
@@ -22,6 +22,11 @@ part "Upper arm" {
   window = cut(window_plan)
   roll_hole = hole(place(origin: [0, 30 inch, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [0, 0], d: 3.06 inch)
   elbow_hole = hole(place(origin: [30 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [0, -27 inch], d: 2.56 inch)
+  // An ear at the back holds the top of the elbow ram.
+  ram_hole = hole(place(origin: [30 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [7.2 inch, -8 inch], d: 1.06 inch)
+  sketch bolt_plan on yz(5.7 inch) { bolts = repeat(ngon(6, across: 0.7 inch), at: [[-2.6 inch, -8.6 inch], [2.6 inch, -8.6 inch], [-2.2 inch, -19.2 inch], [2.2 inch, -19.2 inch]]) }
+  bolts = extrude(bolt_plan, 0.3 inch)
+  other_bolts = mirror(bolts, across: yz)
   sketch strap_plan on xz(3.5 inch) { straps = rect(1.5 inch, 8.6 inch, center: [-1.8 inch, -16 inch]) + rect(1.5 inch, 8.6 inch, center: [1.8 inch, -16 inch]) }
   straps = extrude(strap_plan, 0.2 inch)
   color side_plate.sides "#4b3323"
@@ -33,6 +38,9 @@ part "Upper arm" {
   color tenons.start + tenons.end "#4b3323"
   color window.walls "#4b3323"
   color straps "#efe6d6"
+  color bolts "#2a2623"
+  color other_bolts "#2a2623"
+  frame ram = place(origin: [0, 7.2 inch, -8 inch], z: [1, 0, 0], x: [0, 1, 0])
   frame roll = place(origin: [0, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
   frame dist = place(origin: [0, 0, -27 inch], z: [1, 0, 0], x: [0, 1, 0])
 }

@@ -1,0 +1,33 @@
+partdown 3
+part "Ram body" {
+  material "6061-T6"
+  color "#9aa0a6"
+  made by machine then coat
+  param len = 14.4 inch in 6..24 inch "Pin to nose"
+  param d = 2.6 inch in 1.6..4 inch "Tube diameter"
+  param pin_d = 1.1 inch in 0.6..2 inch "Pivot pin"
+  param rod_d = 1.2 inch in 0.6..2 inch "Rod diameter"
+  param eye_w = 7.8 inch in 1..10 inch "Pivot width"
+  // The pivot tube fills the gap between the limb's side plates.
+  sketch eye_plan on yz { eye = circle(d: 2 * pin_d) }
+  eye = extrude(eye_plan, eye_w, both: true)
+  sketch neck_plan on xy { neck = rect(d * 0.7, 1.7 * pin_d) }
+  neck = extrude(neck_plan, 1.6 inch, down: true)
+  // An electric motor beside the tube turns the screw through a gearbox.
+  sketch box_plan on xy(-1.3 inch) { box = rect(d, d + 1.7 inch, center: [0, 0.85 inch], corner: 0.3 inch) }
+  gearbox = extrude(box_plan, 1.2 inch, down: true)
+  sketch tube_plan on xy(-1.4 inch) { tube = circle(d: d) }
+  body = extrude(tube_plan, len - 1.4 inch, down: true)
+  sketch motor_plan on xy(-2.4 inch) { can = circle(d: 1.6 inch, center: [0, d / 2 + 0.85 inch]) }
+  motor = extrude(motor_plan, min(4.6 inch, len / 2.4), down: true)
+  sketch nose_plan on xy(0.9 inch - len) { nose = circle(d: d + 0.3 inch) }
+  nose = extrude(nose_plan, 0.9 inch, down: true)
+  sketch bore_plan on xy(-1.65 inch) { bore = circle(d: rod_d + 0.06 inch) }
+  bore = cut(bore_plan, depth: len)
+  pin_hole = hole(place(origin: [20 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [0, 0], d: pin_d + 0.06 inch)
+  color gearbox "#2a2623"
+  color motor "#2a2623"
+  color nose "#ff7a1a"
+  frame eye_pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, -1], x: [0, 1, 0])
+}

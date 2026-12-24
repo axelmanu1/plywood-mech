@@ -12,7 +12,9 @@ part "Hip block" {
   trim = cut(front_plan, outside: true)
   roll_hole = hole(place(origin: [0, 60 inch, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [0, 0], d: 2.56 inch)
   pitch_hole = hole(place(origin: [60 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [0, -8 inch], d: 3.06 inch)
+  link_hole = hole(place(origin: [0, 60 inch, 0], z: [0, 1, 0], x: [1, 0, 0]), at: [0, 3.8 inch], d: 0.96 inch)
   color body.sides "#4b3323"
   frame roll = place(origin: [0, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
+  frame link = place(origin: [0, 0, -3.8 inch], z: [0, -1, 0], x: [0, 0, 1])
   frame pitch = place(origin: [0, 0, -8 inch], z: [1, 0, 0], x: [0, 1, 0])
 }

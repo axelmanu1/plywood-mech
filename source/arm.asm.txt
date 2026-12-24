@@ -2,6 +2,9 @@ partdown 3
 assembly "Arm" {
   param elbow_bend = 38 deg in 0..100 deg "Elbow bend"
   param arm_out = 14 deg in 14..45 deg "Arm out to the side"
+  // Where the elbow ram stands in this pose.
+  let e_y = 5.9 inch * cos(elbow_bend) + 3.2 inch * sin(elbow_bend)
+  let e_z = 3.2 inch * cos(elbow_bend) - 5.9 inch * sin(elbow_bend)
   use shoulder = part("shoulder.part")
   use cover = part("shoulder_cover.part")
   use roll_pin = part("pin.part", d: 3 inch, length: 11.3 inch, cap: 0.7 inch)
@@ -9,17 +12,32 @@ assembly "Arm" {
   use elbow_pin = part("pin.part", d: 2.5 inch, length: 11.8 inch, cap: 0.6 inch)
   use elbow_gears = part("joint_gear.part", copies: 2)
   use forearm = part("forearm.part")
-  use guard = part("guard.part", half: 5.4 inch, front: 6.2 inch)
+  use guard = part("guard.part", half: 5.4 inch, front: 6.2 inch, plate: 4.35 inch)
+  use roll_motor = part("hub_motor.part", h: 2 inch)
+  use wrist_motor = part("hub_motor.part", d: 4.3 inch, h: 2 inch, pocket: 2.3 inch, pocket_h: 0.5 inch)
+  use wrist_pin = part("pin.part", d: 1.2 inch, length: 3.27 inch, cap: 0.35 inch)
+  use elbow_ram = part("ram_body.part", len: 13.1 inch, d: 2 inch, pin_d: 1 inch, rod_d: 1 inch, eye_w: 7.3 inch)
+  use elbow_rod = part("ram_rod.part", len: 13.9 inch, pin_d: 1 inch, rod_d: 1 inch, eye_w: 4.5 inch)
+  use elbow_ram_pin = part("pin.part", d: 1 inch, length: 10.05 inch)
+  use elbow_rod_pin = part("pin.part", d: 1 inch, length: 7.25 inch)
   use wrist_ring = part("slew_ring.part")
   use hand = assembly("hand.asm")
   joint cover_fix = fixed(shoulder.origin, cover.origin, same_way: true)
   joint roll_pin_fix = fixed(shoulder.roll, roll_pin.middle, same_way: true)
   // why: any closer in, the thumb of a hanging arm would touch the thigh.
   joint roll = revolute(shoulder.roll, upper.roll, same_way: true, limit: 14..45 deg, at: arm_out)
+  joint roll_motor_fix = fixed(shoulder.roll, roll_motor.base, same_way: true, offset_a: place(origin: [0, 0, -5.6 inch], z: [0, 0, -1], x: [1, 0, 0]))
   joint elbow_pin_fix = fixed(upper.dist, elbow_pin.middle, same_way: true)
   joint gear_out = fixed(upper.dist, elbow_gears[0].inner, same_way: true, offset_a: place(origin: [0, 0, 5.05 inch], z: [0, 0, 1], x: [1, 0, 0]))
   joint gear_in = fixed(upper.dist, elbow_gears[1].inner, same_way: true, offset_a: place(origin: [0, 0, -5.05 inch], z: [0, 0, -1], x: [1, 0, 0]))
   joint elbow = revolute(upper.dist, forearm.prox, same_way: true, limit: -100..0 deg, at: -elbow_bend)
+  joint elbow_ram_pin_fix = fixed(upper.ram, elbow_ram_pin.middle, same_way: true)
+  joint elbow_rod_pin_fix = fixed(forearm.ram, elbow_rod_pin.middle, same_way: true)
+  joint elbow_ram_tilt = revolute(upper.ram, elbow_ram.eye_pin, same_way: true, free: true, at: atan2(e_y - 7.2 inch, 19 inch - e_z))
+  joint elbow_stroke = prismatic(elbow_ram.slide, elbow_rod.slide, same_way: true, free: true, at: sqrt((e_y - 7.2 inch) * (e_y - 7.2 inch) + (19 inch - e_z) * (19 inch - e_z)))
+  close elbow_push = revolute(elbow_rod.eye_pin, forearm.ram, same_way: true)
+  joint wrist_motor_fix = fixed(forearm.motor_seat, wrist_motor.base, same_way: true)
+  joint wrist_pin_fix = fixed(hand.palm.wrist, wrist_pin.middle, same_way: true, offset_a: place(origin: [0, 0, 0.375 inch], z: [0, 0, 1], x: [1, 0, 0]))
   joint guard_fix = fixed(forearm.origin, guard.seat, same_way: true, offset_a: place(origin: [0, 0, -9 inch], z: [0, 0, 1], x: [1, 0, 0]))
   joint ring_fix = fixed(forearm.dist, wrist_ring.low, same_way: true)
   // why: turned further this way, a straight arm's thumb would touch the thigh.

@@ -41,6 +41,14 @@ part "Chest and spine" {
   stands = extrude(stand_plan, 1.4 inch)
   sketch loop_plan on xz(8.5 inch) { loops = repeat(rect(11 inch, 3 inch, corner: 0.8 inch) - rect(8.4 inch, 1.1 inch, corner: 0.3 inch), at: [[0, 22.6 inch], [0, 28.6 inch]]) }
   loops = extrude(loop_plan, 0.9 inch)
+  // why: one steel rod clamps the whole spine to the pelvis, and another holds the head on.
+  sketch spine_plan on xy(17.6 inch) { bore = circle(d: 2.06 inch) }
+  spine_hole = cut(spine_plan, depth: 18 inch)
+  sketch neck_pin_plan on xy(47.1 inch) { bore = circle(d: 1.56 inch) }
+  neck_hole = cut(neck_pin_plan, depth: 5 inch)
+  sketch bolt_plan on xz(6.95 inch) { bolts = repeat(ngon(6, across: 0.9 inch), at: mirrored([[8.6 inch, 42.2 inch], [12.2 inch, 39.4 inch], [12.2 inch, 32 inch], [9.4 inch, 23 inch], [5.4 inch, 17.2 inch]], across: y)) }
+  bolts = extrude(bolt_plan, 0.4 inch)
+  color bolts "#2a2623"
   color front_plate.sides "#4b3323"
   color back_plate.sides "#4b3323"
   color layer.sides "#4b3323"
@@ -57,6 +65,9 @@ part "Chest and spine" {
   frame shoulder_left = place(origin: [13.6 inch, 0, 36 inch], z: [1, 0, 0], x: [0, 1, 0])
   frame shoulder_right = place(origin: [-13.6 inch, 0, 36 inch], z: [-1, 0, 0], x: [0, 1, 0])
   frame neck = place(origin: [0, 0, 47 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame neck_drive = place(origin: [0, 6.5 inch, 47.05 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame neck_motor = place(origin: [0, 6.5 inch, 44 inch], z: [0, 0, 1], x: [1, 0, 0])
+  frame pack = place(origin: [0, 7 inch, 31 inch], z: [0, 1, 0], x: [-1, 0, 0])
   frame bar = place(origin: [0, -7.75 inch, 36.6 inch], z: [0, -1, 0], x: [1, 0, 0])
   frame spool_a = place(origin: [0, 0, 3.425 inch], z: [0, 0, 1], x: [1, 0, 0])
   frame spool_b = place(origin: [0, 0, 9.025 inch], z: [0, 0, 1], x: [1, 0, 0])

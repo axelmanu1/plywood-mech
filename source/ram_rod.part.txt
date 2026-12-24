@@ -1,0 +1,22 @@
+partdown 3
+part "Ram rod" {
+  material "304 stainless"
+  color "#c9ced3"
+  made by turn then weld
+  or made by machine
+  param len = 15.3 inch in 6..24 inch "Rod length"
+  param rod_d = 1.2 inch in 0.6..2 inch "Rod diameter"
+  param pin_d = 1.1 inch in 0.6..2 inch "Pivot pin"
+  param eye_w = 4.6 inch in 1..10 inch "Pivot width"
+  sketch eye_plan on yz { eye = circle(d: 1.9 * pin_d) }
+  eye = extrude(eye_plan, eye_w, both: true)
+  sketch rod_plan on xy { rod = circle(d: rod_d) }
+  rod = extrude(rod_plan, len)
+  // A lock nut sets the length.
+  sketch nut_plan on xy(0.85 * pin_d) { nut = ngon(6, across: rod_d * 1.4) }
+  nut = extrude(nut_plan, 0.45 inch)
+  pin_hole = hole(place(origin: [20 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [0, 0], d: pin_d + 0.06 inch)
+  color nut "#2a2623"
+  frame eye_pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, -1], x: [0, 1, 0])
+}

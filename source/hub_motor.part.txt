@@ -1,0 +1,25 @@
+partdown 3
+part "Hub motor" {
+  material "6061-T6"
+  color "#9aa0a6"
+  made by turn then machine then coat
+  or made by machine
+  param d = 7 inch in 2..10 inch "Flange diameter"
+  param h = 2.2 inch in 1..5 inch "Height"
+  param pocket = 5.4 inch in 0.5..7 inch "Room for the pin head"
+  param pocket_h = 0.9 inch in 0.1..1.5 inch "Depth of that room"
+  // Cooling fins ring the housing above a bolted flange.
+  let f = h / 9
+  sketch half_plan on xz { half = rect(d * 0.41, h, center: [d * 0.205, h / 2]) + rect(d / 2, 2 * f, center: [d / 4, f]) + rect(d * 0.455, f, center: [d * 0.2275, 3.5 * f]) + rect(d * 0.455, f, center: [d * 0.2275, 5.5 * f]) + rect(d * 0.455, 1.5 * f, center: [d * 0.2275, 7.75 * f]) }
+  housing = revolve(half_plan, axis: y)
+  // rough: the orange cap stands for a brake that holds the joint with the power off.
+  sketch cap_plan on xy(h) { cap = circle(d: d * 0.56) }
+  cap = extrude(cap_plan, 0.06 * d)
+  sketch bolt_plan on xy(h) { bolts = repeat(ngon(6, across: d * 0.075), at: ring(center: [0, 0], d: d * 0.7, count: 6)) }
+  bolts = extrude(bolt_plan, 0.035 * d)
+  sketch pocket_plan on xy(pocket_h) { room = circle(d: pocket) }
+  pin_room = cut(pocket_plan, depth: 2 inch)
+  color cap "#ff7a1a"
+  color bolts "#2a2623"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

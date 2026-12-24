@@ -1,0 +1,16 @@
+partdown 3
+part "Pinion" {
+  material "1018 steel"
+  color "#ff7a1a"
+  made by machine then coat
+  param teeth: count = 12 in 9..30 "Teeth"
+  param m = 0.3 inch in 0.1..0.6 inch "Module"
+  param h = 0.9 inch in 0.3..2 inch "Thickness"
+  param shaft = 1.2 inch in 0.05..4 inch "Shaft below"
+  // Half a tooth of turn lets it mesh with the ring gear.
+  sketch plan on xy { wheel = gear(teeth, module: m, backlash: 0.02 inch, turn: 15 deg) }
+  wheel = extrude(plan, h)
+  sketch shaft_plan on xy { rod = circle(d: 0.8 inch) }
+  shaft_rod = extrude(shaft_plan, shaft, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

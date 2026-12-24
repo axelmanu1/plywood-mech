@@ -7,12 +7,15 @@ part "Hinge pin" {
   param d = 1.1 inch in 0.6..5 inch "Diameter"
   param length = 3.3 inch in 2..60 inch "Between the caps"
   param cap = 0.3 inch in 0.2..1.5 inch "Cap thickness"
+  param head: ratio = 1.5 in 1.1..2 "Head size, times the diameter"
   sketch rod_plan on xy(-length / 2) { rod = circle(d: d) }
   rod = extrude(rod_plan, length)
-  // Hexagonal caps keep the pin from sliding out.
-  sketch cap_plan on xy(length / 2) { cap = ngon(6, across: d * 1.5) }
+  // One end is a hex head. The other is a collar held by a cross pin, so the pin can be put in.
+  sketch cap_plan on xy(length / 2) { cap = ngon(6, across: d * head) }
   end_cap = extrude(cap_plan, cap)
-  sketch low_plan on xy(-length / 2) { cap = ngon(6, across: d * 1.5) }
+  sketch low_plan on xy(-length / 2) { cap = circle(d: d * head) }
   low_cap = extrude(low_plan, cap, down: true)
+  cross_pin = tube(along: [[-d * head * 0.56, 0, -length / 2 - cap / 2], [d * head * 0.56, 0, -length / 2 - cap / 2]], d: cap * 0.45)
+  color cross_pin "#c9ced3"
   frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,0 +1,21 @@
+partdown 3
+part "Ball socket" {
+  material "1018 steel"
+  color "#ff7a1a"
+  made by turn then machine then coat
+  or made by machine
+  param ball_d = 3.4 inch in 2..5 inch "Ball diameter"
+  // The cup reaches past the middle of the ball, so it holds on.
+  sketch cup_plan on xy { cup = (circle(d: ball_d + 1.5 inch) - circle(d: ball_d + 0.06 inch)) & rect(6 inch, 8 inch, center: [3 inch, 3.2 inch]) }
+  cup = revolve(cup_plan, axis: y)
+  sketch stem_plan on xz(-9.6 inch) { stem = rect(0.9 inch, 1.8 inch, corner: 0.2 inch) }
+  stem = extrude(stem_plan, 7.4 inch)
+  // A clamp screw tightens the cup on the ball.
+  sketch screw_plan on xy(ball_d / 2 + 0.4 inch) { knob = ngon(6, across: 1.3 inch) }
+  screw = extrude(screw_plan, 1 inch)
+  pin_holes = hole(place(origin: [10 inch, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [[6.6 inch, 0], [8.8 inch, 0]], d: 0.66 inch)
+  color screw "#2a2623"
+  frame center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_a = place(origin: [0, 6.6 inch, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_b = place(origin: [0, 8.8 inch, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

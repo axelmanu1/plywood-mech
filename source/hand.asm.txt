@@ -9,6 +9,7 @@ assembly "Hand" {
   use long = assembly("finger.asm", first: 7.4 inch, second: 6 inch)
   use ring = assembly("finger.asm", first: 7 inch, second: 5.6 inch)
   use little = assembly("finger.asm", first: 6 inch, second: 4.9 inch)
+  use thumb_motor = part("hub_motor.part", d: 2.8 inch, h: 1.4 inch, pocket: 2 inch, pocket_h: 0.4 inch)
   use thumb = assembly("finger.asm", first: 6 inch, second: 4.8 inch)
   joint mount_fix = fixed(palm.wrist, mount.seat, same_way: true)
   joint shaft_fix = fixed(mount.shaft, shaft.middle, same_way: true)
@@ -22,4 +23,5 @@ assembly "Hand" {
   joint ring_fix = fixed(palm.finger_c, ring.knuckle.base, same_way: true)
   joint little_fix = fixed(palm.finger_d, little.knuckle.base, same_way: true)
   joint thumb_fix = fixed(palm.thumb, thumb.knuckle.base, same_way: true)
+  joint thumb_motor_fix = fixed(thumb.lower.prox, thumb_motor.base, same_way: true, offset_a: place(origin: [0, 0, -1.6 inch], z: [0, 0, -1], x: [1, 0, 0]))
 }

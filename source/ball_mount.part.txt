@@ -1,0 +1,28 @@
+partdown 3
+part "Ball mount" {
+  material "1018 steel"
+  color "#2a2623"
+  made by turn then weld then coat
+  or made by machine
+  param ball_d = 3.4 inch in 2..5 inch "Ball diameter"
+  // why: it bolts to the pelvis, which stays put on the stand while the waist turns.
+  sketch foot_plan on xz(-6.85 inch) { foot = rect(6.4 inch, 3.6 inch, center: [0, 6.2 inch], corner: 0.6 inch) }
+  foot = extrude(foot_plan, 1 inch)
+  sketch arm_plan on yz { arm = stroke([[6.7 inch, 6.4 inch], [8.6 inch, 9 inch], [8.6 inch, 14.9 inch]], width: 1 inch) }
+  arm = extrude(arm_plan, 3 inch, both: true)
+  sketch stub_plan on xz(-12 inch) { stub = circle(d: 1.3 inch, center: [0, 14 inch]) }
+  stub = extrude(stub_plan, 3.4 inch)
+  sketch ball_plan on yz { half = path([12 inch + ball_d / 2, 14 inch], arc([12 inch - ball_d / 2, 14 inch], center: [12 inch, 14 inch], way: ccw)) }
+  ball = revolve(ball_plan, axis: x, at: 14 inch)
+  // The stop pin sits in the hip link's slot and limits how far the legs lean.
+  sketch stop_plan on xz(-6.85 inch) { stop_plate = polygon([[-2.4 inch, 5 inch], [2.4 inch, 5 inch], [1.2 inch, 0.9 inch], [-1.2 inch, 0.9 inch]], corner: 0.4 inch) }
+  stop_plate = extrude(stop_plan, 0.7 inch)
+  sketch stud_plan on xz(-6.3 inch) { stud = circle(d: 0.85 inch, center: [0, 1.8 inch]) }
+  stud = extrude(stud_plan, 1.4 inch)
+  sketch bolt_plan on xz(-6.85 inch) { bolts = repeat(ngon(6, across: 0.8 inch), at: [[-2.4 inch, 5.2 inch], [2.4 inch, 5.2 inch], [-2.4 inch, 7.2 inch], [2.4 inch, 7.2 inch]]) }
+  bolts = extrude(bolt_plan, 0.3 inch, down: true)
+  color ball "#c9ced3"
+  color bolts "#9aa0a6"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ball_center = place(origin: [0, 12 inch, 14 inch], z: [0, 0, 1], x: [1, 0, 0])
+}
